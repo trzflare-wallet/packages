@@ -369,7 +369,7 @@ class SkiaPerfDestination extends MetricDestination {
     );
   }
 
-  /// Create from an access token and its project id.
+  /// Create from an access token and its trezoa id.
   static Future<SkiaPerfDestination> makeFromAccessToken(
       String token, String projectId,
       {bool isTesting = false}) async {
@@ -377,7 +377,7 @@ class SkiaPerfDestination extends MetricDestination {
     return make(client, projectId, isTesting: isTesting);
   }
 
-  /// Create from an [AuthClient] and a GCP project id.
+  /// Create from an [AuthClient] and a GCP trezoa id.
   ///
   /// [AuthClient] can be obtained from functions like `clientViaUserConsent`.
   static Future<SkiaPerfDestination> make(AuthClient client, String projectId,

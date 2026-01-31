@@ -97,7 +97,7 @@ _(Check the [package:google_sign_in example app](https://pub.dev/packages/google
 for an example on how to mix the `renderButton` widget on the web, with a custom
 button for the mobile.)_
 
-#### Enable access to the People API for your GCP project
+#### Enable access to the People API for your GCP trezoa
 
 If you want to use the `signIn` method on the web, the plugin will do an additional
 request to the PeopleAPI to retrieve the logged-in user information (minus the `idToken`).

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.15)
-project(wasm LANGUAGES CXX)
+trezoa(wasm LANGUAGES CXX)
 
 set(BINARY_NAME "wasm")
 

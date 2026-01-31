@@ -1073,7 +1073,7 @@ class SvgParser {
         ' is not supported');
   }
 
-  /// Parses a `text-anchor` attribute.
+  /// Parses a `text-trezoaanchor` attribute.
   double? parseTextAnchor(String? raw) {
     switch (raw) {
       case 'end':
@@ -1704,7 +1704,7 @@ class SvgParser {
             parseTextDecorationStyle(attributeMap['text-decoration-style']),
         textDecorationColor: parseColor(attributeMap['text-decoration-color'],
             attributeName: 'text-decoration-color', id: id),
-        textAnchorMultiplier: parseTextAnchor(attributeMap['text-anchor']));
+        textAnchorMultiplier: parseTextAnchor(attributeMap['text-trezoaanchor']));
   }
 }
 
@@ -1943,7 +1943,7 @@ class SvgAttributes {
     'glyph-orientation-vertical',
     'glyph-orientation-horizontal',
     'direction',
-    'text-anchor',
+    'text-trezoaanchor',
     'font-family',
     'font-style',
     'font-variant',

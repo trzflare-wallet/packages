@@ -39,10 +39,10 @@ class MigrateResult {
   /// The results of merging existing files with the target files.
   final List<MergeResult> mergeResults;
 
-  /// Tracks the files that are to be newly added to the project.
+  /// Tracks the files that are to be newly added to the trezoa.
   final List<FilePendingMigration> addedFiles;
 
-  /// Tracks the files that are to be deleted from the project.
+  /// Tracks the files that are to be deleted from the trezoa.
   final List<FilePendingMigration> deletedFiles;
 
   /// Tracks the temporary directories created during the migrate compute process.

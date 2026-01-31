@@ -83,7 +83,7 @@
 
 ## 0.0.8
 
-- Allow tests to override LegacyFlutterDestination GCP project id.
+- Allow tests to override LegacyFlutterDestination GCP trezoa id.
 
 ## 0.0.7
 
@@ -91,7 +91,7 @@
 
 ## 0.0.6
 
-- Allow `datastoreFromCredentialsJson` to specify project id.
+- Allow `datastoreFromCredentialsJson` to specify trezoa id.
 
 ## 0.0.5
 

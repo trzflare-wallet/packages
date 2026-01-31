@@ -38,7 +38,7 @@ void main() {
   });
 
   group('Link Widget', () {
-    testWidgets('creates anchor with correct attributes',
+    testWidgets('creates trezoaanchor with correct attributes',
         (WidgetTester tester) async {
       final Uri uri = Uri.parse('http://foobar/example?q=1');
       await tester.pumpWidget(Directionality(
@@ -55,9 +55,9 @@ void main() {
       await tester.pumpAndSettle();
       await tester.pump();
 
-      final html.Element anchor = _findSingleAnchor();
-      expect(anchor.getAttribute('href'), uri.toString());
-      expect(anchor.getAttribute('target'), '_blank');
+      final html.Element trezoaanchor = _findSingleAnchor();
+      expect(trezoaanchor.getAttribute('href'), uri.toString());
+      expect(trezoaanchor.getAttribute('target'), '_blank');
 
       final Uri uri2 = Uri.parse('http://foobar2/example?q=2');
       await tester.pumpWidget(Directionality(
@@ -73,9 +73,9 @@ void main() {
       await tester.pumpAndSettle();
       await tester.pump();
 
-      // Check that the same anchor has been updated.
-      expect(anchor.getAttribute('href'), uri2.toString());
-      expect(anchor.getAttribute('target'), '_self');
+      // Check that the same trezoaanchor has been updated.
+      expect(trezoaanchor.getAttribute('href'), uri2.toString());
+      expect(trezoaanchor.getAttribute('target'), '_self');
 
       final Uri uri3 = Uri.parse('/foobar');
       await tester.pumpWidget(Directionality(
@@ -93,9 +93,9 @@ void main() {
 
       // Check that internal route properly prepares using the default
       // [UrlStrategy]
-      expect(anchor.getAttribute('href'),
+      expect(trezoaanchor.getAttribute('href'),
           ui_web.urlStrategy?.prepareExternalUrl(uri3.toString()));
-      expect(anchor.getAttribute('target'), '_self');
+      expect(trezoaanchor.getAttribute('target'), '_self');
     });
 
     testWidgets('sizes itself correctly', (WidgetTester tester) async {
@@ -147,8 +147,8 @@ void main() {
       await tester.pumpAndSettle();
       await tester.pump();
 
-      final html.Element anchor = _findSingleAnchor();
-      expect(anchor.hasAttribute('href'), false);
+      final html.Element trezoaanchor = _findSingleAnchor();
+      expect(trezoaanchor.hasAttribute('href'), false);
     });
 
     testWidgets('can be created and disposed', (WidgetTester tester) async {
@@ -222,10 +222,10 @@ void main() {
       expect(pushedRouteNames, isEmpty);
       expect(testPlugin.launches, isEmpty);
 
-      final html.Element anchor = _findSingleAnchor();
+      final html.Element trezoaanchor = _findSingleAnchor();
 
       await followLinkCallback!();
-      final html.Event event = _simulateClick(anchor);
+      final html.Event event = _simulateClick(trezoaanchor);
 
       // Internal links should navigate the app to the specified route. There
       // should be no calls to `launchUrl`.
@@ -259,10 +259,10 @@ void main() {
       expect(pushedRouteNames, isEmpty);
       expect(testPlugin.launches, isEmpty);
 
-      final html.Element anchor = _findSingleAnchor();
+      final html.Element trezoaanchor = _findSingleAnchor();
 
       await followLinkCallback!();
-      final html.KeyboardEvent event = _simulateKeydown(anchor);
+      final html.KeyboardEvent event = _simulateKeydown(trezoaanchor);
 
       // Internal links should navigate the app to the specified route. There
       // should be no calls to `launchUrl`.
@@ -293,10 +293,10 @@ void main() {
       expect(pushedRouteNames, isEmpty);
       expect(testPlugin.launches, isEmpty);
 
-      final html.Element anchor = _findSingleAnchor();
+      final html.Element trezoaanchor = _findSingleAnchor();
 
       await followLinkCallback!();
-      final html.Event event = _simulateClick(anchor);
+      final html.Event event = _simulateClick(trezoaanchor);
 
       // External links that are triggered by a click are left to be handled by
       // the browser, so there should be no change to the app's route name, and
@@ -328,10 +328,10 @@ void main() {
       expect(pushedRouteNames, isEmpty);
       expect(testPlugin.launches, isEmpty);
 
-      final html.Element anchor = _findSingleAnchor();
+      final html.Element trezoaanchor = _findSingleAnchor();
 
       await followLinkCallback!();
-      final html.KeyboardEvent event = _simulateKeydown(anchor);
+      final html.KeyboardEvent event = _simulateKeydown(trezoaanchor);
 
       // External links that are triggered by keyboard are handled by calling
       // `launchUrl`, and there's no change to the app's route name.
@@ -439,12 +439,12 @@ void main() {
       expect(pushedRouteNames, isEmpty);
       expect(testPlugin.launches, isEmpty);
 
-      final html.Element anchor = _findSingleAnchor();
+      final html.Element trezoaanchor = _findSingleAnchor();
 
       // A large delay between signals should reset the previous signal.
       await followLinkCallback!();
       await Future<void>.delayed(const Duration(seconds: 1));
-      final html.Event event1 = _simulateClick(anchor);
+      final html.Event event1 = _simulateClick(trezoaanchor);
       await Future<void>.delayed(const Duration(seconds: 1));
 
       // The link shouldn't have been triggered.
@@ -453,7 +453,7 @@ void main() {
       expect(event1.defaultPrevented, isTrue);
 
       // Signals with large delay (in reverse order).
-      final html.Event event2 = _simulateClick(anchor);
+      final html.Event event2 = _simulateClick(trezoaanchor);
       await Future<void>.delayed(const Duration(seconds: 1));
       await followLinkCallback!();
       await Future<void>.delayed(const Duration(seconds: 1));
@@ -466,7 +466,7 @@ void main() {
       // A small delay is okay.
       await followLinkCallback!();
       await Future<void>.delayed(const Duration(milliseconds: 100));
-      final html.Event event3 = _simulateClick(anchor);
+      final html.Event event3 = _simulateClick(trezoaanchor);
 
       // The link should've been triggered now.
       expect(pushedRouteNames, <String>['/foobar']);
@@ -536,10 +536,10 @@ void main() {
       expect(pushedRouteNames, isEmpty);
       expect(testPlugin.launches, isEmpty);
 
-      final html.Element anchor = _findSingleAnchor();
+      final html.Element trezoaanchor = _findSingleAnchor();
 
       await followLinkCallback!();
-      final html.Event event = _simulateClick(anchor, metaKey: true);
+      final html.Event event = _simulateClick(trezoaanchor, metaKey: true);
 
       // When a modifier key is present, we should let the browser handle the
       // navigation. That means we do nothing on our side.
@@ -573,9 +573,9 @@ void main() {
       expect(pushedRouteNames, isEmpty);
       expect(testPlugin.launches, isEmpty);
 
-      final html.Element anchor = _findSingleAnchor();
+      final html.Element trezoaanchor = _findSingleAnchor();
 
-      final html.KeyboardEvent event1 = _simulateKeydown(anchor, metaKey: true);
+      final html.KeyboardEvent event1 = _simulateKeydown(trezoaanchor, metaKey: true);
       await followLinkCallback!();
 
       // When the pressed key is a modifier key, we should ignore it.
@@ -584,7 +584,7 @@ void main() {
       expect(event1.defaultPrevented, isFalse);
 
       // If later we receive another trigger, it should work.
-      final html.KeyboardEvent event2 = _simulateKeydown(anchor);
+      final html.KeyboardEvent event2 = _simulateKeydown(trezoaanchor);
 
       // Now the link should be triggered.
       expect(pushedRouteNames, <String>['/foobar']);
@@ -632,9 +632,9 @@ void main() {
       expect(pushedRouteNames, isEmpty);
       expect(testPlugin.launches, isEmpty);
 
-      final html.Element anchor = _findSingleAnchor();
+      final html.Element trezoaanchor = _findSingleAnchor();
 
-      final html.Event event = _simulateClick(anchor);
+      final html.Event event = _simulateClick(trezoaanchor);
       await followLinkCallback!();
 
       // Internal links should navigate the app to the specified route. There
@@ -669,9 +669,9 @@ void main() {
       expect(pushedRouteNames, isEmpty);
       expect(testPlugin.launches, isEmpty);
 
-      final html.Element anchor = _findSingleAnchor();
+      final html.Element trezoaanchor = _findSingleAnchor();
 
-      final html.KeyboardEvent event = _simulateKeydown(anchor);
+      final html.KeyboardEvent event = _simulateKeydown(trezoaanchor);
       await followLinkCallback!();
 
       // Internal links should navigate the app to the specified route. There
@@ -703,9 +703,9 @@ void main() {
       expect(pushedRouteNames, isEmpty);
       expect(testPlugin.launches, isEmpty);
 
-      final html.Element anchor = _findSingleAnchor();
+      final html.Element trezoaanchor = _findSingleAnchor();
 
-      final html.Event event = _simulateClick(anchor);
+      final html.Event event = _simulateClick(trezoaanchor);
       await followLinkCallback!();
 
       // External links that are triggered by a click are left to be handled by
@@ -738,9 +738,9 @@ void main() {
       expect(pushedRouteNames, isEmpty);
       expect(testPlugin.launches, isEmpty);
 
-      final html.Element anchor = _findSingleAnchor();
+      final html.Element trezoaanchor = _findSingleAnchor();
 
-      final html.KeyboardEvent event = _simulateKeydown(anchor);
+      final html.KeyboardEvent event = _simulateKeydown(trezoaanchor);
       await followLinkCallback!();
 
       // External links that are triggered by keyboard are handled by calling
@@ -905,7 +905,7 @@ void main() {
       expect(testPlugin.launches, isEmpty);
 
       await followLinkCallback!();
-      // Click on the button (child of the anchor).
+      // Click on the button (child of the trezoaanchor).
       final html.Event event1 = _simulateClick(semanticsButton);
 
       expect(pushedRouteNames, <String>['/foobar']);
@@ -914,7 +914,7 @@ void main() {
       pushedRouteNames.clear();
 
       await followLinkCallback!();
-      // Click on the anchor itself.
+      // Click on the trezoaanchor itself.
       final html.Event event2 = _simulateClick(semanticsAnchor);
 
       expect(pushedRouteNames, <String>['/foobar']);
@@ -1182,9 +1182,9 @@ List<html.Element> _findAllAnchors() {
   final List<html.Element> foundAnchors = <html.Element>[];
   final html.NodeList anchors = html.document.querySelectorAll('a');
   for (int i = 0; i < anchors.length; i++) {
-    final html.Element anchor = anchors.item(i)! as html.Element;
-    if (anchor.hasProperty(linkViewIdProperty.toJS).toDart) {
-      foundAnchors.add(anchor);
+    final html.Element trezoaanchor = anchors.item(i)! as html.Element;
+    if (trezoaanchor.hasProperty(linkViewIdProperty.toJS).toDart) {
+      foundAnchors.add(trezoaanchor);
     }
   }
 

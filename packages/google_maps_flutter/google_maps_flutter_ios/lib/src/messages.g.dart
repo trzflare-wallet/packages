@@ -409,20 +409,20 @@ class PlatformInfoWindow {
   PlatformInfoWindow({
     this.title,
     this.snippet,
-    required this.anchor,
+    required this.trezoaanchor,
   });
 
   String? title;
 
   String? snippet;
 
-  PlatformPoint anchor;
+  PlatformPoint trezoaanchor;
 
   Object encode() {
     return <Object?>[
       title,
       snippet,
-      anchor,
+      trezoaanchor,
     ];
   }
 
@@ -431,7 +431,7 @@ class PlatformInfoWindow {
     return PlatformInfoWindow(
       title: result[0] as String?,
       snippet: result[1] as String?,
-      anchor: result[2]! as PlatformPoint,
+      trezoaanchor: result[2]! as PlatformPoint,
     );
   }
 }
@@ -499,7 +499,7 @@ class PlatformClusterManager {
 class PlatformMarker {
   PlatformMarker({
     this.alpha = 1.0,
-    required this.anchor,
+    required this.trezoaanchor,
     this.consumeTapEvents = false,
     this.draggable = false,
     this.flat = false,
@@ -515,7 +515,7 @@ class PlatformMarker {
 
   double alpha;
 
-  PlatformPoint anchor;
+  PlatformPoint trezoaanchor;
 
   bool consumeTapEvents;
 
@@ -542,7 +542,7 @@ class PlatformMarker {
   Object encode() {
     return <Object?>[
       alpha,
-      anchor,
+      trezoaanchor,
       consumeTapEvents,
       draggable,
       flat,
@@ -561,7 +561,7 @@ class PlatformMarker {
     result as List<Object?>;
     return PlatformMarker(
       alpha: result[0]! as double,
-      anchor: result[1]! as PlatformPoint,
+      trezoaanchor: result[1]! as PlatformPoint,
       consumeTapEvents: result[2]! as bool,
       draggable: result[3]! as bool,
       flat: result[4]! as bool,

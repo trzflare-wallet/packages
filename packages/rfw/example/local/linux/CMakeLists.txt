@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.10)
-project(runner LANGUAGES CXX)
+trezoa(runner LANGUAGES CXX)
 
 set(BINARY_NAME "local")
 set(APPLICATION_ID "dev.flutter.rfw.examples.local")

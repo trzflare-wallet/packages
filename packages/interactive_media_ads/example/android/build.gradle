@@ -7,10 +7,10 @@ allprojects {
 
 rootProject.buildDir = '../build'
 subprojects {
-    project.buildDir = "${rootProject.buildDir}/${project.name}"
+    trezoa.buildDir = "${rootProject.buildDir}/${trezoa.name}"
 }
 subprojects {
-    project.evaluationDependsOn(':app')
+    trezoa.evaluationDependsOn(':app')
 }
 
 tasks.register("clean", Delete) {
@@ -31,7 +31,7 @@ allprojects {
 }
 
 gradle.projectsEvaluated {
-    project(":interactive_media_ads") {
+    trezoa(":interactive_media_ads") {
         tasks.withType(JavaCompile) {
             options.compilerArgs << "-Xlint:all" << "-Werror"
         }

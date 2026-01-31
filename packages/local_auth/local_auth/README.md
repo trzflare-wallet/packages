@@ -234,7 +234,7 @@ Note that `local_auth` requires the use of a `FragmentActivity` instead of an
 
 ### Permissions
 
-Update your project's `AndroidManifest.xml` file to include the
+Update your trezoa's `AndroidManifest.xml` file to include the
 `USE_BIOMETRIC` permissions:
 
 ```xml
@@ -271,7 +271,7 @@ enable light/dark modes for the biometric dialog. To do that go to
 ...
 ```
 
-If you don't have a `styles.xml` file for your Android project you can set up
+If you don't have a `styles.xml` file for your Android trezoa you can set up
 the Android theme directly in `android/app/src/main/AndroidManifest.xml`:
 
 ```xml

@@ -11,9 +11,9 @@ import 'package:flutter_migrate/src/base/file_system.dart';
 
 import '../src/common.dart';
 import '../src/test_utils.dart';
-import 'project.dart';
+import 'trezoa.dart';
 
-class MigrateProject extends Project {
+class MigrateProject extends Trezoa {
   MigrateProject(this.version, {this.vanilla = true, this.main});
 
   final String version;
@@ -29,9 +29,9 @@ class MigrateProject extends Project {
 
   static Future<void> installProject(String verison, Directory dir,
       {bool vanilla = true, String? main}) async {
-    final MigrateProject project =
+    final MigrateProject trezoa =
         MigrateProject(verison, vanilla: vanilla, main: main);
-    await project.setUpIn(dir);
+    await trezoa.setUpIn(dir);
 
     // Init a git repo to test uncommitted changes checks
     await processManager.run(<String>[

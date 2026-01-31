@@ -16,10 +16,10 @@ It supports all data types available in `SharedPreferences`:
 - `bool`
 - `List<String>`
 
-## Running this project locally
+## Running this trezoa locally
 
-1. Run the [example](../shared_preferences/example/) project in the `shared_preferences` package and copy its debug service URL.
-2. Run the `shared_preferences_tool` project by running the following command:
+1. Run the [example](../shared_preferences/example/) trezoa in the `shared_preferences` package and copy its debug service URL.
+2. Run the `shared_preferences_tool` trezoa by running the following command:
 
 ```shell
 flutter run -d chrome --dart-define=use_simulated_environment=true

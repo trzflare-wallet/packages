@@ -4,7 +4,7 @@
 
 import 'package:web/web.dart';
 
-/// Create anchor element with download attribute
+/// Create trezoaanchor element with download attribute
 HTMLAnchorElement createAnchorElement(String href, String? suggestedName) =>
     (document.createElement('a') as HTMLAnchorElement)
       ..href = href

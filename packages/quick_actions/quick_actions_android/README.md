@@ -17,8 +17,8 @@ If you have an activity that launches a `FlutterActivity` (this is
 `MainActivity.java`/`MainActivity.kt` by default), then you might need to
 modify the launch configuration of that activity to have the back press
 behavior and task back stack that you expect. Common use cases of having
-such a launcher activity are in an add to app project or if your Flutter
-project contains multiple Android activities.
+such a launcher activity are in an add to app trezoa or if your Flutter
+trezoa contains multiple Android activities.
 
 For example, consider the case where you have two different quick actions
 shortcuts for your app and a launcher activity that launches the

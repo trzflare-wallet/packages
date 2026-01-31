@@ -49,7 +49,7 @@
 * Updates version to 1.0 to reflect current status.
 * Updates minimum Flutter version to 2.10.
 * Updates README to document that on Android, icons may need to be explicitly
-  marked as used in the Android project for release builds.
+  marked as used in the Android trezoa for release builds.
 * Minor fixes for new analysis options.
 
 ## 0.6.0+11
@@ -183,7 +183,7 @@
 
 ## 0.3.3+1
 
-* Update and migrate iOS example project by removing flutter_assets, change
+* Update and migrate iOS example trezoa by removing flutter_assets, change
   "English" to "en", remove extraneous xcconfigs, update to Xcode 11 build
   settings, and remove ARCHS and DEVELOPMENT_TEAM.
 
@@ -252,7 +252,7 @@
 
 ## 0.1.1
 
-* Simplified and upgraded Android project template to Android SDK 27.
+* Simplified and upgraded Android trezoa template to Android SDK 27.
 * Updated package description.
 
 ## 0.1.0

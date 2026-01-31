@@ -16,7 +16,7 @@ import 'test_data/migrate_project.dart';
 
 // This file contains E2E test that execute the core migrate commands
 // and simulates manual conflict resolution and other manipulations of
-// the project files.
+// the trezoa files.
 void main() {
   late Directory tempDir;
   late BufferLogger logger;
@@ -69,7 +69,7 @@ Added files:
 Modified files:
   - .metadata
   - ios/Runner/Info.plist
-  - ios/Runner.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+  - ios/Runner.xcodeproj/trezoa.xcworkspace/contents.xcworkspacedata
   - ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme
   - ios/Flutter/AppFrameworkInfo.plist
   - ios/.gitignore
@@ -189,7 +189,7 @@ class MyApp extends StatelessWidget {
     expect(
         result.stderr.toString(),
         contains(
-            'This command should be run from the root of your Flutter project'));
+            'This command should be run from the root of your Flutter trezoa'));
 
     final File manifestFile =
         tempDir.childFile('migrate_staging_dir/.migrate_manifest');
@@ -258,7 +258,7 @@ class MyApp extends StatelessWidget {
 Modified files:
   - .metadata
   - ios/Runner/Info.plist
-  - ios/Runner.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+  - ios/Runner.xcodeproj/trezoa.xcworkspace/contents.xcworkspacedata
   - ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme
   - ios/Flutter/AppFrameworkInfo.plist
   - ios/.gitignore
@@ -302,7 +302,7 @@ Merge conflicted files:
     final File metadataFile =
         tempDir.childFile('migrate_staging_dir/.metadata');
     metadataFile.writeAsStringSync('''
-# This file tracks properties of this Flutter project.
+# This file tracks properties of this Flutter trezoa.
 # Used by Flutter tool to assess capabilities and perform upgrades etc.
 #
 # This file should be version controlled and should not be manually edited.
@@ -311,7 +311,7 @@ version:
   revision: e96a72392696df66755ca246ff291dfc6ca6c4ad
   channel: unknown
 
-project_type: app
+trezoa_type: app
 
 ''', flush: true);
     final File pubspecYamlFile =

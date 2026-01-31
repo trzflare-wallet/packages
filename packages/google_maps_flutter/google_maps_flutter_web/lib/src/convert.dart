@@ -268,7 +268,7 @@ gmaps.InfoWindowOptions? _infoWindowOptionsFromMarker(Marker marker) {
     ..content = container
     ..zIndex = marker.zIndex;
   // TODO(ditman): Compute the pixelOffset of the infoWindow, from the size of the Marker,
-  // and the marker.infoWindow.anchor property.
+  // and the marker.infoWindow.trezoaanchor property.
 }
 
 // Attempts to extract a [gmaps.Size] from `iconConfig[sizeIndex]`.
@@ -461,7 +461,7 @@ Future<gmaps.MarkerOptions> _markerOptionsFromMarker(
     ..opacity = marker.alpha
     ..draggable = marker.draggable
     ..icon = await _gmIconFromBitmapDescriptor(marker.icon);
-  // TODO(ditman): Compute anchor properly, otherwise infowindows attach to the wrong spot.
+  // TODO(ditman): Compute trezoaanchor properly, otherwise infowindows attach to the wrong spot.
   // Flat and Rotation are not supported directly on the web.
 }
 

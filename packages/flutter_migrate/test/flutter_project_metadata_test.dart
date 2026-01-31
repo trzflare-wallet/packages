@@ -21,7 +21,7 @@ void main() {
   });
 
   testWithoutContext(
-      'project metadata fields are empty when file does not exist', () {
+      'trezoa metadata fields are empty when file does not exist', () {
     final FlutterProjectMetadata projectMetadata =
         FlutterProjectMetadata(metadataFile, logger);
     expect(projectMetadata.projectType, isNull);
@@ -31,7 +31,7 @@ void main() {
     expect(logger.traceText, contains('No .metadata file found at .metadata'));
   });
 
-  testWithoutContext('project metadata fields are empty when file is empty',
+  testWithoutContext('trezoa metadata fields are empty when file is empty',
       () {
     metadataFile.createSync();
     final FlutterProjectMetadata projectMetadata =
@@ -45,7 +45,7 @@ void main() {
   });
 
   testWithoutContext(
-      'project metadata fields are empty when file is not valid yaml', () {
+      'trezoa metadata fields are empty when file is not valid yaml', () {
     metadataFile.writeAsStringSync(' channel: @something');
     final FlutterProjectMetadata projectMetadata =
         FlutterProjectMetadata(metadataFile, logger);
@@ -62,7 +62,7 @@ void main() {
       ..createSync()
       ..writeAsStringSync('''
 version:
-project_type: plugin
+trezoa_type: plugin
       ''');
     final FlutterProjectMetadata projectMetadata =
         FlutterProjectMetadata(metadataFile, logger);
@@ -81,7 +81,7 @@ project_type: plugin
       ..createSync()
       ..writeAsStringSync('''
 version: STRING INSTEAD OF MAP
-project_type: plugin
+trezoa_type: plugin
       ''');
     final FlutterProjectMetadata projectMetadata =
         FlutterProjectMetadata(metadataFile, logger);
@@ -102,7 +102,7 @@ project_type: plugin
 version:
   revision: b59b226a49391949247e3d6122e34bb001049ae4
   channel: stable
-project_type: {}
+trezoa_type: {}
       ''');
     final FlutterProjectMetadata projectMetadata =
         FlutterProjectMetadata(metadataFile, logger);
@@ -114,7 +114,7 @@ project_type: {}
     expect(
         logger.traceText,
         contains(
-            'The value of key `project_type` in .metadata was expected to be String but was YamlMap'));
+            'The value of key `trezoa_type` in .metadata was expected to be String but was YamlMap'));
   });
 
   testWithoutContext('migrate config is populated when version is malformed',
@@ -123,7 +123,7 @@ project_type: {}
       ..createSync()
       ..writeAsStringSync('''
 version: STRING INSTEAD OF MAP
-project_type: {}
+trezoa_type: {}
 
 migration:
   platforms:
@@ -154,7 +154,7 @@ migration:
     expect(
         logger.traceText,
         contains(
-            'The value of key `project_type` in .metadata was expected to be String but was YamlMap'));
+            'The value of key `trezoa_type` in .metadata was expected to be String but was YamlMap'));
   });
 
   testWithoutContext(
@@ -165,7 +165,7 @@ migration:
 version:
   revision: b59b226a49391949247e3d6122e34bb001049ae4
   channel: stable
-project_type: app
+trezoa_type: app
 
 migration:
   platforms:
@@ -202,7 +202,7 @@ migration:
 version:
   revision: b59b226a49391949247e3d6122e34bb001049ae4
   channel: stable
-project_type: app
+trezoa_type: app
 
 migration:
   platforms:

@@ -466,7 +466,7 @@ As part of implementing federated architecture and making the interface compatib
 
 ## 0.2.1+4
 
-* Update and migrate iOS example project.
+* Update and migrate iOS example trezoa.
 
 ## 0.2.1+3
 

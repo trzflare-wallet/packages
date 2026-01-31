@@ -130,7 +130,7 @@ The generated files are located:
 
 To update a wrapper for a platform, follow the steps:
 
-##### 1. Ensure the project has been built at least once
+##### 1. Ensure the trezoa has been built at least once
 
 * Android: Run `flutter build apk --debug` in `example/`.
 * iOS: Run `flutter build ios --simulator` in `example/`
@@ -152,7 +152,7 @@ Running the `flutter build` step from step 1 again should provide build errors a
 needs to be done. Alternatively, it can be easier to update native code with the platform's specific
 IDE:
 
-* Android: Open `example/android/` in a separate Android Studio project.
+* Android: Open `example/android/` in a separate Android Studio trezoa.
 * iOS: Open `example/ios/` in Xcode.
 
 ##### 4. Write API tests

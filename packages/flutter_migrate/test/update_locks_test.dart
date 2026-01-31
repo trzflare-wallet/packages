@@ -5,7 +5,7 @@
 import 'package:flutter_migrate/src/base/file_system.dart';
 import 'package:flutter_migrate/src/base/io.dart';
 import 'package:flutter_migrate/src/base/logger.dart';
-import 'package:flutter_migrate/src/base/project.dart';
+import 'package:flutter_migrate/src/base/trezoa.dart';
 import 'package:flutter_migrate/src/base/signals.dart';
 import 'package:flutter_migrate/src/base/terminal.dart';
 import 'package:flutter_migrate/src/update_locks.dart';
@@ -49,13 +49,13 @@ void main() {
       'flutter',
       'create',
       currentDir.absolute.path,
-      '--project-name=testproject'
+      '--trezoa-name=testproject'
     ]);
     expect(result.exitCode, 0);
     final File pubspec = currentDir.childFile('pubspec.yaml');
     pubspec.writeAsStringSync('''
 name: testproject
-description: A test flutter project.
+description: A test flutter trezoa.
 
 environment:
   sdk: ">=2.17.0-0 <3.0.0"
@@ -109,11 +109,11 @@ flutter:
       'flutter',
       'create',
       currentDir.absolute.path,
-      '--project-name=testproject'
+      '--trezoa-name=testproject'
     ]);
     expect(result.exitCode, 0);
     final File projectAppLock =
-        currentDir.childDirectory('android').childFile('project-app.lockfile');
+        currentDir.childDirectory('android').childFile('trezoa-app.lockfile');
     final File buildGradle =
         currentDir.childDirectory('android').childFile('build.gradle');
     final File gradleProperties =
@@ -126,7 +126,7 @@ android.enableJetifier=true
 ''', flush: true);
     final File projectAppLockBackup = currentDir
         .childDirectory('android')
-        .childFile('project-app.lockfile_backup_0');
+        .childFile('trezoa-app.lockfile_backup_0');
     expect(projectAppLockBackup.existsSync(), false);
     projectAppLock.createSync(recursive: true);
     projectAppLock.writeAsStringSync('''
@@ -166,14 +166,14 @@ allprojects {
 rootProject.buildDir = '../build'
 
 subprojects {
-    project.buildDir = "${rootProject.buildDir}/${project.name}"
+    trezoa.buildDir = "${rootProject.buildDir}/${trezoa.name}"
 }
 subprojects {
-    project.evaluationDependsOn(':app')
+    trezoa.evaluationDependsOn(':app')
     dependencyLocking {
         ignoredDependencies.add('io.flutter:*')
-        lockFile = file("${rootProject.projectDir}/project-${project.name}.lockfile")
-        if (!project.hasProperty('local-engine-repo')) {
+        lockFile = file("${rootProject.projectDir}/trezoa-${trezoa.name}.lockfile")
+        if (!trezoa.hasProperty('local-engine-repo')) {
           lockAllConfigurations()
         }
     }

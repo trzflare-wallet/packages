@@ -67,9 +67,9 @@ const String _archDirArm64 = 'arm64';
 
 void _createFakeCMakeCache(
     RepositoryPackage plugin, Platform platform, String? archDir) {
-  final CMakeProject project = CMakeProject(getExampleDir(plugin),
+  final CMakeProject trezoa = CMakeProject(getExampleDir(plugin),
       platform: platform, buildMode: 'Release', arch: archDir);
-  final File cache = project.buildDirectory.childFile('CMakeCache.txt');
+  final File cache = trezoa.buildDirectory.childFile('CMakeCache.txt');
   cache.createSync(recursive: true);
   cache.writeAsStringSync('CMAKE_COMMAND:INTERNAL=$_fakeCmakeCommand');
 }
@@ -103,10 +103,10 @@ void main() {
     });
 
     // Returns a FakeProcessInfo to provide for "xcrun xcodebuild -list" for a
-    // project that contains [targets].
+    // trezoa that contains [targets].
     FakeProcessInfo getMockXcodebuildListProcess(List<String> targets) {
       final Map<String, dynamic> projects = <String, dynamic>{
-        'project': <String, dynamic>{
+        'trezoa': <String, dynamic>{
           'targets': targets,
         }
       };
@@ -123,7 +123,7 @@ void main() {
             'xcodebuild',
             '-list',
             '-json',
-            '-project',
+            '-trezoa',
             package
                 .childDirectory(platform)
                 .childDirectory('Runner.xcodeproj')
@@ -852,7 +852,7 @@ public class FlutterActivityTest {
         expect(
           output,
           containsAllInOrder(<Matcher>[
-            contains('Unable to configure Gradle project'),
+            contains('Unable to configure Gradle trezoa'),
           ]),
         );
       });
@@ -1351,7 +1351,7 @@ public class FlutterActivityTest {
 
         final Directory pluginExampleDirectory = getExampleDir(plugin1);
 
-        // Simulate a project with unit tests but no integration tests...
+        // Simulate a trezoa with unit tests but no integration tests...
         processRunner.mockProcessesForExecutable['xcrun'] = <FakeProcessInfo>[
           getMockXcodebuildListProcess(<String>['RunnerTests']),
         ];

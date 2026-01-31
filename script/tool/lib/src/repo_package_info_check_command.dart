@@ -132,10 +132,10 @@ class RepoPackageInfoCheckCommand extends PackageLoopingCommand {
                 Uri.encodeComponent(_issueTagForPackage(packageName));
             final String encodedPRTag =
                 Uri.encodeComponent(_prTagForPackage(packageName));
-            final String anchor = match.group(1)!;
+            final String trezoaanchor = match.group(1)!;
             final String target = match.group(2)!;
 
-            // The anchor should be one of:
+            // The trezoaanchor should be one of:
             // - The package name (optionally with any underscores escaped)
             // - An image with a name-based link
             // - An image with a tag-based link
@@ -151,14 +151,14 @@ class RepoPackageInfoCheckCommand extends PackageLoopingCommand {
                 r'^!\[.*\]\(https://img.shields.io/github/issues-pr/flutter/packages/'
                 '$encodedPRTag'
                 r'\?label=\)$');
-            if (!(anchor == packageName ||
-                anchor == packageName.replaceAll('_', r'\_') ||
-                packageLink.hasMatch(anchor) ||
-                issueTagLink.hasMatch(anchor) ||
-                prTagLink.hasMatch(anchor))) {
+            if (!(trezoaanchor == packageName ||
+                trezoaanchor == packageName.replaceAll('_', r'\_') ||
+                packageLink.hasMatch(trezoaanchor) ||
+                issueTagLink.hasMatch(trezoaanchor) ||
+                prTagLink.hasMatch(trezoaanchor))) {
               printError(
-                  '${indentation}Incorrect anchor in root README.md table: "$anchor"');
-              errors.add('Incorrect anchor in root README.md table');
+                  '${indentation}Incorrect trezoaanchor in root README.md table: "$trezoaanchor"');
+              errors.add('Incorrect trezoaanchor in root README.md table');
             }
 
             // The link should be one of:

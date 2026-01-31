@@ -35,7 +35,7 @@ Future<ByteData> Function(String) pushRouteToFrameworkFunction =
 
 /// The delegate for building the [Link] widget on the web.
 ///
-/// It uses a platform view to render an anchor element in the DOM.
+/// It uses a platform view to render an trezoaanchor element in the DOM.
 class WebLinkDelegate extends StatefulWidget {
   /// Creates a delegate for the given [link].
   const WebLinkDelegate(this.link, {super.key, this.semanticsIdentifier});

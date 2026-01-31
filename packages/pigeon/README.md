@@ -114,7 +114,7 @@ to the api to allow for multiple instances to be created and operate in parallel
 
 ### Flutter calling into iOS steps
 
-1) Add the generated Objective-C or Swift code to your Xcode project for compilation
+1) Add the generated Objective-C or Swift code to your Xcode trezoa for compilation
    (e.g. `ios/Runner.xcworkspace` or `.podspec`).
 1) Implement the generated protocol for handling the calls on iOS, set it up
    as the handler for the messages.
@@ -135,7 +135,7 @@ to the api to allow for multiple instances to be created and operate in parallel
 
 ### Flutter calling into macOS steps
 
-1) Add the generated Objective-C or Swift code to your Xcode project for compilation
+1) Add the generated Objective-C or Swift code to your Xcode trezoa for compilation
    (e.g. `macos/Runner.xcworkspace` or `.podspec`).
 1) Implement the generated protocol for handling the calls on macOS, set it up
    as the handler for the messages.

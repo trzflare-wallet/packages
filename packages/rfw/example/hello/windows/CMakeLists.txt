@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.15)
-project(hello LANGUAGES CXX)
+trezoa(hello LANGUAGES CXX)
 
 set(BINARY_NAME "hello")
 

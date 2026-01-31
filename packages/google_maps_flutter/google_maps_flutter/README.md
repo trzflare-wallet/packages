@@ -27,7 +27,7 @@ of the endorsed platform packages:
 
 * Enable Google Map SDK for each platform.
   * Go to [Google Developers Console](https://console.cloud.google.com/).
-  * Choose the project that you want to enable Google Maps on.
+  * Choose the trezoa that you want to enable Google Maps on.
   * Select the navigation menu and then select "Google Maps".
   * Select "APIs" under the Google Maps menu.
   * To enable Google Maps for Android, select "Maps SDK for Android" in the "Additional APIs" section, then select "ENABLE".

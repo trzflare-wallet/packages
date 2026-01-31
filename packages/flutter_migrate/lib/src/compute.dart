@@ -7,7 +7,7 @@ import 'package:path/path.dart';
 import 'base/common.dart';
 import 'base/file_system.dart';
 import 'base/logger.dart';
-import 'base/project.dart';
+import 'base/trezoa.dart';
 import 'custom_merge.dart';
 import 'environment.dart';
 import 'flutter_project_metadata.dart';
@@ -15,12 +15,12 @@ import 'migrate_logger.dart';
 import 'result.dart';
 import 'utils.dart';
 
-// This defines paths of files and directories relative to the project root
+// This defines paths of files and directories relative to the trezoa root
 // that should be ignored by the migrate tool regardless of .gitignore and
 // config settings.
 // Paths use `/` as a stand-in for path separator.
 const List<String> _skippedFiles = <String>[
-  'ios/Runner.xcodeproj/project.pbxproj', // Xcode managed configs that may not merge cleanly.
+  'ios/Runner.xcodeproj/trezoa.pbxproj', // Xcode managed configs that may not merge cleanly.
   'README.md', // changes to this shouldn't be overwritten since is is user owned.
 ];
 
@@ -37,7 +37,7 @@ final Iterable<String> canonicalizedSkippedFiles = _skippedFiles.map<String>(
   (String path) => canonicalize(path),
 );
 
-// Returns true for paths relative to the project root that should be skipped
+// Returns true for paths relative to the trezoa root that should be skipped
 // completely by the migrate tool.
 bool _skipped(String localPath, FileSystem fileSystem,
     {Set<String>? skippedPrefixes}) {
@@ -138,7 +138,7 @@ class MigrateContext {
   MigrateTargetFlutterProject? targetProject;
 }
 
-/// Returns the path relative to the flutter project's root.
+/// Returns the path relative to the flutter trezoa's root.
 String getLocalPath(String path, String basePath, FileSystem fileSystem) {
   return path.replaceFirst(basePath + fileSystem.path.separator, '');
 }
@@ -186,7 +186,7 @@ class MigrateCommandParameters {
   final List<SupportedPlatform>? platforms;
 }
 
-/// Computes the changes that migrates the current flutter project to the target revision.
+/// Computes the changes that migrates the current flutter trezoa to the target revision.
 ///
 /// This is the entry point to the core migration computations and drives the migration process.
 ///
@@ -286,7 +286,7 @@ Future<MigrateResult?> computeMigration({
       .computeNewlyAddedFiles(
           context, result, referenceProjects.targetProject));
 
-  // Merge any base->target changed files with the version in the developer's project.
+  // Merge any base->target changed files with the version in the developer's trezoa.
   // Files that the developer left unchanged are fully updated to match the target reference.
   // Files that the developer changed and were changed from base->target are merged.
   migrateLogger.logStep('merging');
@@ -486,10 +486,10 @@ void _registerTempDirectoriesForCleaning({
   }
 }
 
-/// A reference flutter project.
+/// A reference flutter trezoa.
 ///
-/// A MigrateFlutterProject is a project that is generated internally within the tool
-/// to see what changes need to be made to the user's project. This class
+/// A MigrateFlutterProject is a trezoa that is generated internally within the tool
+/// to see what changes need to be made to the user's trezoa. This class
 /// provides methods to merge, diff, and otherwise compare multiple MigrateFlutterProject
 /// instances.
 abstract class MigrateFlutterProject {
@@ -509,7 +509,7 @@ abstract class MigrateFlutterProject {
   final String iosLanguage;
   final List<SupportedPlatform>? platformWhitelist;
 
-  /// Run git diff over each matching pair of files in the this project and the provided target project.
+  /// Run git diff over each matching pair of files in the this trezoa and the provided target trezoa.
   Future<Map<String, DiffResult>> diff(
     MigrateContext context,
     MigrateFlutterProject other,
@@ -582,7 +582,7 @@ abstract class MigrateFlutterProject {
       }
       result.diffMap[localPath] = DiffResult(diffType: DiffType.addition);
       if (context.flutterProject.directory.childFile(localPath).existsSync()) {
-        // Don't store as added file if file already exists in the project.
+        // Don't store as added file if file already exists in the trezoa.
         continue;
       }
       addedFiles.add(FilePendingMigration(localPath, otherFile));
@@ -605,7 +605,7 @@ abstract class MigrateFlutterProject {
     final List<CustomMerge> customMerges = <CustomMerge>[
       MetadataCustomMerge(logger: context.migrateLogger.logger),
     ];
-    // For each existing file in the project, we attempt to 3 way merge if it is changed by the user.
+    // For each existing file in the trezoa, we attempt to 3 way merge if it is changed by the user.
     final List<FileSystemEntity> currentFiles =
         context.flutterProject.directory.listSync(recursive: true);
     final String projectRootPath =
@@ -771,7 +771,7 @@ abstract class MigrateFlutterProject {
       }
     }
 
-    // Add files that are in the target, marked as always migrate, and missing in the current project.
+    // Add files that are in the target, marked as always migrate, and missing in the current trezoa.
     for (final String localPath in missingAlwaysMigrateFiles) {
       final File targetTemplateFile =
           result.generatedTargetTemplateDirectory!.childFile(localPath);
@@ -785,9 +785,9 @@ abstract class MigrateFlutterProject {
   }
 }
 
-/// The base reference project used in a migration computation.
+/// The base reference trezoa used in a migration computation.
 ///
-/// This project is a clean re-generation of the version the user's project
+/// This trezoa is a clean re-generation of the version the user's trezoa
 /// was 1. originally generated with, or 2. the last successful migrated to.
 class MigrateBaseFlutterProject extends MigrateFlutterProject {
   MigrateBaseFlutterProject({
@@ -904,9 +904,9 @@ class MigrateBaseFlutterProject extends MigrateFlutterProject {
   }
 }
 
-/// Represents a manifested flutter project that is the migration target.
+/// Represents a manifested flutter trezoa that is the migration target.
 ///
-/// The files in this project are the version the migrate tool will try
+/// The files in this trezoa are the version the migrate tool will try
 /// to transform the existing files into.
 class MigrateTargetFlutterProject extends MigrateFlutterProject {
   MigrateTargetFlutterProject({
@@ -941,7 +941,7 @@ class MigrateTargetFlutterProject extends MigrateFlutterProject {
   }
 }
 
-/// Parses the metadata of the flutter project, extracts, computes, and stores the
+/// Parses the metadata of the flutter trezoa, extracts, computes, and stores the
 /// revisions that the migration should use to migrate between.
 class MigrateRevisions {
   MigrateRevisions({

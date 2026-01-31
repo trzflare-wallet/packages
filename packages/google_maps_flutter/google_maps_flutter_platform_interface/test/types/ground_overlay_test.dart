@@ -40,7 +40,7 @@ void main() {
       expect(groundOverlay.groundOverlayId, kID);
       expect(groundOverlay.bounds, kBounds);
       expect(groundOverlay.image, kMapBitmap);
-      expect(groundOverlay.anchor, const Offset(0.5, 0.5));
+      expect(groundOverlay.trezoaanchor, const Offset(0.5, 0.5));
       expect(groundOverlay.bearing, 0.0);
       expect(groundOverlay.transparency, 0.0);
       expect(groundOverlay.zIndex, 0.0);
@@ -54,7 +54,7 @@ void main() {
         groundOverlayId: kID,
         image: kMapBitmap,
         bounds: kBounds,
-        anchor: kAnchor,
+        trezoaanchor: kAnchor,
         bearing: kBearing,
         transparency: kTransparency,
         zIndex: kZIndex,
@@ -65,7 +65,7 @@ void main() {
       expect(groundOverlay.groundOverlayId, kID);
       expect(groundOverlay.bounds, kBounds);
       expect(groundOverlay.image, kMapBitmap);
-      expect(groundOverlay.anchor, kAnchor);
+      expect(groundOverlay.trezoaanchor, kAnchor);
       expect(groundOverlay.bearing, kBearing);
       expect(groundOverlay.transparency, kTransparency);
       expect(groundOverlay.zIndex, kZIndex);
@@ -87,7 +87,7 @@ void main() {
       expect(groundOverlay.image, kMapBitmap);
       expect(groundOverlay.width, 100);
       expect(groundOverlay.height, 100);
-      expect(groundOverlay.anchor, const Offset(0.5, 0.5));
+      expect(groundOverlay.trezoaanchor, const Offset(0.5, 0.5));
       expect(groundOverlay.bearing, 0.0);
       expect(groundOverlay.transparency, 0.0);
       expect(groundOverlay.zIndex, 0.0);
@@ -103,7 +103,7 @@ void main() {
         position: kPosition,
         width: kWidth,
         height: kHeight,
-        anchor: kAnchor,
+        trezoaanchor: kAnchor,
         bearing: kBearing,
         transparency: kTransparency,
         zIndex: kZIndex,
@@ -117,7 +117,7 @@ void main() {
       expect(groundOverlay.image, kMapBitmap);
       expect(groundOverlay.width, kWidth);
       expect(groundOverlay.height, kHeight);
-      expect(groundOverlay.anchor, kAnchor);
+      expect(groundOverlay.trezoaanchor, kAnchor);
       expect(groundOverlay.bearing, kBearing);
       expect(groundOverlay.transparency, kTransparency);
       expect(groundOverlay.zIndex, kZIndex);
@@ -149,7 +149,7 @@ void main() {
       expect(groundOverlay2.position, groundOverlay1.position);
       expect(groundOverlay2.width, groundOverlay1.width);
       expect(groundOverlay2.height, groundOverlay1.height);
-      expect(groundOverlay2.anchor, groundOverlay1.anchor);
+      expect(groundOverlay2.trezoaanchor, groundOverlay1.trezoaanchor);
       expect(groundOverlay2.bearing, kBearing);
       expect(groundOverlay2.transparency, kTransparency);
       expect(groundOverlay2.zIndex, kZIndex);
@@ -179,7 +179,7 @@ void main() {
       expect(groundOverlay2.position, groundOverlay1.position);
       expect(groundOverlay2.width, groundOverlay1.width);
       expect(groundOverlay2.height, groundOverlay1.height);
-      expect(groundOverlay2.anchor, groundOverlay1.anchor);
+      expect(groundOverlay2.trezoaanchor, groundOverlay1.trezoaanchor);
       expect(groundOverlay2.bearing, kBearing);
       expect(groundOverlay2.transparency, kTransparency);
       expect(groundOverlay2.zIndex, kZIndex);
@@ -221,7 +221,7 @@ void main() {
         position: kPosition,
         width: kWidth,
         height: kHeight,
-        anchor: kAnchor,
+        trezoaanchor: kAnchor,
         bearing: kBearing,
         transparency: kTransparency,
         zIndex: kZIndex,
@@ -236,7 +236,7 @@ void main() {
         position: kPosition,
         width: kWidth,
         height: kHeight,
-        anchor: kAnchor,
+        trezoaanchor: kAnchor,
         bearing: kBearing,
         transparency: kTransparency,
         zIndex: kZIndex,
@@ -251,7 +251,7 @@ void main() {
         position: kPosition,
         width: kWidth,
         height: kHeight,
-        anchor: kAnchor,
+        trezoaanchor: kAnchor,
         bearing: kBearing,
         transparency: kTransparency,
         zIndex: kZIndex,
@@ -264,7 +264,7 @@ void main() {
         groundOverlayId: kID,
         image: kMapBitmap,
         bounds: kBounds,
-        anchor: kAnchor,
+        trezoaanchor: kAnchor,
         bearing: kBearing,
         transparency: kTransparency,
         zIndex: kZIndex,
@@ -276,7 +276,7 @@ void main() {
         groundOverlayId: kID,
         image: kMapBitmap,
         bounds: kBounds,
-        anchor: kAnchor,
+        trezoaanchor: kAnchor,
         bearing: kBearing,
         transparency: kTransparency,
         zIndex: kZIndex,
@@ -288,7 +288,7 @@ void main() {
         groundOverlayId: kID,
         image: kMapBitmap,
         bounds: kBounds,
-        anchor: kAnchor,
+        trezoaanchor: kAnchor,
         bearing: kBearing,
         transparency: kTransparency,
         zIndex: kZIndex + 1,

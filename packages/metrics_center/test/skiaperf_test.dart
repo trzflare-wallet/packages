@@ -422,7 +422,7 @@ Future<void> main() async {
     final AutoRefreshingAuthClient client =
         await clientViaServiceAccount(credentials, Storage.SCOPES);
     final Storage storage =
-        Storage(client, credentialsJson['project_id'] as String);
+        Storage(client, credentialsJson['trezoa_id'] as String);
 
     const String kTestBucketName = 'flutter-skia-perf-test';
 
@@ -502,7 +502,7 @@ Future<void> main() async {
   }
 
   // To run the following integration tests, there must be a valid Google Cloud
-  // Project service account credentials in secret/test_gcp_credentials.json so
+  // Trezoa service account credentials in secret/test_gcp_credentials.json so
   // `testBucket` won't be null. Currently, these integration tests are skipped
   // in the CI, and only verified locally.
   test(

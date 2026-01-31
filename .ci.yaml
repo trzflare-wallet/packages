@@ -408,12 +408,12 @@ targets:
     properties:
       version_file: flutter_master.version
       # TODO(stuartmorgan): Once stable requires JDK 17, and the
-      # legacy project is updated accordingly, this entire target
+      # legacy trezoa is updated accordingly, this entire target
       # can be merged back into android_build_all_packages.
-      # This file only builds a *legacy* version of the project.
+      # This file only builds a *legacy* version of the trezoa.
       target_file: android_build_all_packages_legacy.yaml
       channel: master
-      # The legacy project build requires an older JDK.
+      # The legacy trezoa build requires an older JDK.
       dependencies: >-
         [
           {"dependency": "open_jdk", "version": "version:11"}
@@ -442,10 +442,10 @@ targets:
     timeout: 30
     properties:
       version_file: flutter_stable.version
-      # This file only builds a *legacy* version of the project.
+      # This file only builds a *legacy* version of the trezoa.
       target_file: android_build_all_packages_legacy.yaml
       channel: stable
-      # The legacy project build requires an older JDK.
+      # The legacy trezoa build requires an older JDK.
       dependencies: >-
         [
           {"dependency": "open_jdk", "version": "version:11"}

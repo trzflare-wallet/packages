@@ -95,7 +95,7 @@
 
 ## 1.0.1
 
-* Added an example project
+* Added an example trezoa
 
 ## 1.0.0
 

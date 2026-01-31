@@ -312,7 +312,7 @@ $entry
         ]));
   });
 
-  test('fails for incorrect packages/* anchor in README table entry', () async {
+  test('fails for incorrect packages/* trezoaanchor in README table entry', () async {
     const String packageName = 'a_package';
     final String encodedTag = Uri.encodeComponent('p: $packageName');
     const String incorrectPackageName = 'a_pakage';
@@ -344,13 +344,13 @@ $entry
         output,
         containsAllInOrder(<Matcher>[
           contains(
-              'Incorrect anchor in root README.md table: "![pub points](https://img.shields.io/pub/points/$incorrectPackageName)"'),
+              'Incorrect trezoaanchor in root README.md table: "![pub points](https://img.shields.io/pub/points/$incorrectPackageName)"'),
           contains('a_package:\n'
-              '    Incorrect anchor in root README.md table')
+              '    Incorrect trezoaanchor in root README.md table')
         ]));
   });
 
-  test('fails for incorrect tag query anchor in README table entry', () async {
+  test('fails for incorrect tag query trezoaanchor in README table entry', () async {
     const String packageName = 'a_package';
     final String encodedTag = Uri.encodeComponent('p: $packageName');
     final String incorrectTag = Uri.encodeComponent('p: a_pakage');
@@ -382,9 +382,9 @@ $entry
         output,
         containsAllInOrder(<Matcher>[
           contains(
-              'Incorrect anchor in root README.md table: "![GitHub issues by-label](https://img.shields.io/github/issues/flutter/flutter/$incorrectTag?label=)'),
+              'Incorrect trezoaanchor in root README.md table: "![GitHub issues by-label](https://img.shields.io/github/issues/flutter/flutter/$incorrectTag?label=)'),
           contains('a_package:\n'
-              '    Incorrect anchor in root README.md table')
+              '    Incorrect trezoaanchor in root README.md table')
         ]));
   });
 

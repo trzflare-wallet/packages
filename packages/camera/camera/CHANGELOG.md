@@ -600,7 +600,7 @@ Method changes in `CameraController`:
 
 ## 0.5.4+3
 
-* Update and migrate iOS example project.
+* Update and migrate iOS example trezoa.
 
 ## 0.5.4+2
 
@@ -639,7 +639,7 @@ Method changes in `CameraController`:
 ## 0.5.1
 
 * Can now be compiled with earlier Android sdks below 21 when
-`<uses-sdk tools:overrideLibrary="io.flutter.plugins.camera"/>` has been added to the project
+`<uses-sdk tools:overrideLibrary="io.flutter.plugins.camera"/>` has been added to the trezoa
 `AndroidManifest.xml`. For sdks below 21, the plugin won't be registered and calls to it will throw
 a `MissingPluginException.`
 
@@ -647,7 +647,7 @@ a `MissingPluginException.`
 
 * **Breaking Change** This plugin no longer handles closing and opening the camera on Android
   lifecycle changes. Please use `WidgetsBindingObserver` to control camera resources on lifecycle
-  changes. See example project for example using `WidgetsBindingObserver`.
+  changes. See example trezoa for example using `WidgetsBindingObserver`.
 
 ## 0.4.3+2
 
@@ -798,7 +798,7 @@ Method changes:
 
 ## 0.0.2
 
-* Simplified and upgraded Android project template to Android SDK 27.
+* Simplified and upgraded Android trezoa template to Android SDK 27.
 * Moved Android package to io.flutter.plugins.
 * Fixed warnings from the Dart 2.0 analyzer.
 

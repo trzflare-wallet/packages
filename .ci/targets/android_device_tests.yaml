@@ -13,5 +13,5 @@ tasks:
       - "--device"
       - "model=panther,version=33"
       - "--exclude=script/configs/exclude_integration_android.yaml"
-      - "--project=flutter-infra-staging"
+      - "--trezoa=flutter-infra-staging"
       - "--results-bucket=flutter_firebase_testlab_staging"

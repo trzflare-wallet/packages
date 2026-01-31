@@ -527,7 +527,7 @@ receives an`Uri` instead of a `String` url.
 
 ## 0.10.2+2
 
-* Update and migrate iOS example project.
+* Update and migrate iOS example trezoa.
 
 ## 0.10.2+1
 
@@ -727,7 +727,7 @@ DefaultHttpDataSourceFactory by default.
 
 ## 0.1.1
 
-* Simplified and upgraded Android project template to Android SDK 27.
+* Simplified and upgraded Android trezoa template to Android SDK 27.
 * Moved Android package to io.flutter.plugins.
 * Fixed warnings from the Dart 2.0 analyzer.
 

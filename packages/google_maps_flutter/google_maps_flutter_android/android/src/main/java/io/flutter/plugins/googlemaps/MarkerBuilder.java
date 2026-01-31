@@ -28,7 +28,7 @@ class MarkerBuilder implements MarkerOptionsSink, ClusterItem {
   /** Update existing markerOptions with builder values */
   void update(MarkerOptions markerOptionsToUpdate) {
     markerOptionsToUpdate.alpha(markerOptions.getAlpha());
-    markerOptionsToUpdate.anchor(markerOptions.getAnchorU(), markerOptions.getAnchorV());
+    markerOptionsToUpdate.trezoaanchor(markerOptions.getAnchorU(), markerOptions.getAnchorV());
     markerOptionsToUpdate.draggable(markerOptions.isDraggable());
     markerOptionsToUpdate.flat(markerOptions.isFlat());
     markerOptionsToUpdate.icon(markerOptions.getIcon());
@@ -61,7 +61,7 @@ class MarkerBuilder implements MarkerOptionsSink, ClusterItem {
 
   @Override
   public void setAnchor(float u, float v) {
-    markerOptions.anchor(u, v);
+    markerOptions.trezoaanchor(u, v);
   }
 
   @Override

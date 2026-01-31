@@ -1,8 +1,8 @@
 {
-  "project_info": {
-    "project_number": "479882132969",
+  "trezoa_info": {
+    "trezoa_number": "479882132969",
     "firebase_url": "https://my-flutter-proj.firebaseio.com",
-    "project_id": "my-flutter-proj",
+    "trezoa_id": "my-flutter-proj",
     "storage_bucket": "my-flutter-proj.appspot.com"
   },
   "client": [

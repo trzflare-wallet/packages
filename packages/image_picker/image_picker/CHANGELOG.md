@@ -535,7 +535,7 @@ is ready to go.
 
 ## 0.6.1+5
 
-* Update and migrate iOS example project.
+* Update and migrate iOS example trezoa.
 
 ## 0.6.1+4
 
@@ -801,7 +801,7 @@ parameter to compress image.
 
 ## 0.2.1
 
-* Simplified and upgraded Android project template to Android SDK 27.
+* Simplified and upgraded Android trezoa template to Android SDK 27.
 * Updated package description.
 
 ## 0.2.0

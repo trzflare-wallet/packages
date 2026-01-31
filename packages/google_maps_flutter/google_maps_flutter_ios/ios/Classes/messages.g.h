@@ -240,10 +240,10 @@ typedef NS_ENUM(NSUInteger, FGMPlatformMapBitmapScaling) {
 - (instancetype)init NS_UNAVAILABLE;
 + (instancetype)makeWithTitle:(nullable NSString *)title
                       snippet:(nullable NSString *)snippet
-                       anchor:(FGMPlatformPoint *)anchor;
+                       trezoaanchor:(FGMPlatformPoint *)trezoaanchor;
 @property(nonatomic, copy, nullable) NSString *title;
 @property(nonatomic, copy, nullable) NSString *snippet;
-@property(nonatomic, strong) FGMPlatformPoint *anchor;
+@property(nonatomic, strong) FGMPlatformPoint *trezoaanchor;
 @end
 
 /// Pigeon equivalent of Cluster.
@@ -273,7 +273,7 @@ typedef NS_ENUM(NSUInteger, FGMPlatformMapBitmapScaling) {
 /// `init` unavailable to enforce nonnull fields, see the `make` class method.
 - (instancetype)init NS_UNAVAILABLE;
 + (instancetype)makeWithAlpha:(double)alpha
-                       anchor:(FGMPlatformPoint *)anchor
+                       trezoaanchor:(FGMPlatformPoint *)trezoaanchor
              consumeTapEvents:(BOOL)consumeTapEvents
                     draggable:(BOOL)draggable
                          flat:(BOOL)flat
@@ -286,7 +286,7 @@ typedef NS_ENUM(NSUInteger, FGMPlatformMapBitmapScaling) {
                      markerId:(NSString *)markerId
              clusterManagerId:(nullable NSString *)clusterManagerId;
 @property(nonatomic, assign) double alpha;
-@property(nonatomic, strong) FGMPlatformPoint *anchor;
+@property(nonatomic, strong) FGMPlatformPoint *trezoaanchor;
 @property(nonatomic, assign) BOOL consumeTapEvents;
 @property(nonatomic, assign) BOOL draggable;
 @property(nonatomic, assign) BOOL flat;

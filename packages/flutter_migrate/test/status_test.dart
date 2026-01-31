@@ -44,7 +44,7 @@ void main() {
     pubspecOriginal.createSync();
     pubspecOriginal.writeAsStringSync('''
 name: originalname
-description: A new Flutter project.
+description: A new Flutter trezoa.
 version: 1.0.0+1
 environment:
   sdk: '>=2.18.0-58.0.dev <3.0.0'
@@ -61,7 +61,7 @@ flutter:
     pubspecModified.createSync(recursive: true);
     pubspecModified.writeAsStringSync('''
 name: newname
-description: new description of the test project
+description: new description of the test trezoa
 version: 1.0.0+1
 environment:
   sdk: '>=2.18.0-58.0.dev <3.0.0'
@@ -93,7 +93,7 @@ deleted_files:
     await createTestCommandRunner(command).run(<String>[
       'status',
       '--staging-directory=${stagingDir.path}',
-      '--project-directory=${appDir.path}',
+      '--trezoa-directory=${appDir.path}',
       '--flutter-subcommand',
     ]);
 
@@ -115,9 +115,9 @@ All conflicts resolved. Review changes above and apply the migration with:
     expect(logger.statusText, contains(r'''
 @@ -1,5 +1,5 @@
 -name: originalname
--description: A new Flutter project.
+-description: A new Flutter trezoa.
 +name: newname
-+description: new description of the test project
++description: new description of the test trezoa
  version: 1.0.0+1
  environment:
    sdk: '>=2.18.0-58.0.dev <3.0.0'
@@ -166,7 +166,7 @@ deleted_files:
     await createTestCommandRunner(command).run(<String>[
       'status',
       '--staging-directory=${stagingDir.path}',
-      '--project-directory=${appDir.path}',
+      '--trezoa-directory=${appDir.path}',
       '--flutter-subcommand',
     ]);
 

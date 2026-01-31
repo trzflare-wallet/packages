@@ -11,7 +11,7 @@ import 'package:process/process.dart';
 import 'base/common.dart';
 import 'base/logger.dart';
 
-/// Polls the flutter tool for details about the environment and project and exposes it as
+/// Polls the flutter tool for details about the environment and trezoa and exposes it as
 /// a mapping of String keys to values.
 ///
 /// This class is based on the `flutter analyze --suggestions --machine` flutter_tools command

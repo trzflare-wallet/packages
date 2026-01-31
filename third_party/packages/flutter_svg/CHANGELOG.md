@@ -231,7 +231,7 @@
 * Bump versions to stable nullsafe when possible
 * Update README with links to alternative implementations of SVG in Flutter.
 * Attempt to report file source/key when errors happen.
-* Add missing platforms to example project, update Android embedding.
+* Add missing platforms to example trezoa, update Android embedding.
 * Minor fixes for future error handling to respect new Dart rules/expectations.
 
 ## 0.20.0-nullsafety.4
@@ -347,7 +347,7 @@
 ## 0.14.4
 
 * Support for masks on groups.
-* Update example project to Android X.
+* Update example trezoa to Android X.
 
 ## 0.14.3
 
@@ -491,8 +491,8 @@ This will not normally be done.
 
 ## 0.9.0+1
 
-* Fix inheritance issues with `text-anchor`.
-* Fix a few inconsistencies in text anchor processing/positioning.
+* Fix inheritance issues with `text-trezoaanchor`.
+* Fix a few inconsistencies in text trezoaanchor processing/positioning.
 
 ## 0.9.0
 
@@ -568,7 +568,7 @@ This will not normally be done.
   @sroddy!).
 * Support `userSpaceOnUse` gradientUnits (@sroddy)
 * Miscellaneous bug fixes
-* Restructure project to match expectations of Flutter tooling
+* Restructure trezoa to match expectations of Flutter tooling
 
 ## 0.5.5
 
@@ -603,7 +603,7 @@ This will not normally be done.
   * Merge in support for Focal Pointed Radial Gradients
   * Use asset directory references in pubspec.yaml
 * Better support for nested `<tspan>` styles
-* Support for `text-anchor` attribute
+* Support for `text-trezoaanchor` attribute
 * Fix `<ellipse>` parsing bug (ellipses were drawn at half the expected size)
 * Fix `<polyline>` parsing bug (polylines were incorrectly forced to be closed)
 
@@ -619,7 +619,7 @@ This will not normally be done.
   * Unsupported style elements will report an error
   * Unresolvable definitions will report an error
 * Fixed `matchesTextDirection`
-* Support for `text-anchor`
+* Support for `text-trezoaanchor`
 
 ## 0.3.3
 

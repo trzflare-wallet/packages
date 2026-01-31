@@ -23,8 +23,8 @@ const String kFlutterFrameworkRepo = 'flutter/flutter';
 /// Engine repo name.
 const String kFlutterEngineRepo = 'flutter/engine';
 
-/// The key for the GCP project id in the credentials json.
-const String kProjectId = 'project_id';
+/// The key for the GCP trezoa id in the credentials json.
+const String kProjectId = 'trezoa_id';
 
 /// Timeline key in JSON.
 const String kSourceTimeMicrosName = 'sourceTimeMicros';

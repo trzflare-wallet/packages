@@ -5,7 +5,7 @@
 import 'package:flutter_migrate/src/base/common.dart';
 import 'package:flutter_migrate/src/base/file_system.dart';
 import 'package:flutter_migrate/src/base/logger.dart';
-import 'package:flutter_migrate/src/base/project.dart';
+import 'package:flutter_migrate/src/base/trezoa.dart';
 import 'package:flutter_migrate/src/base/signals.dart';
 import 'package:flutter_migrate/src/compute.dart';
 import 'package:flutter_migrate/src/environment.dart';
@@ -329,7 +329,7 @@ void main() {
       }
       metadataFile.createSync(recursive: true);
       metadataFile.writeAsStringSync('''
-# This file tracks properties of this Flutter project.
+# This file tracks properties of this Flutter trezoa.
 # Used by Flutter tool to assess capabilities and perform upgrades etc.
 #
 # This file should be version controlled and should not be manually edited.
@@ -338,7 +338,7 @@ version:
   revision: 9b2d32b605630f28625709ebd9d78ab3016b2bf6
   channel: unknown
 
-project_type: app
+trezoa_type: app
 
 # Tracks metadata for the flutter migrate command
 migration:
@@ -374,7 +374,7 @@ migration:
   unmanaged_files:
     - 'lib/main.dart'
     - 'blah.dart'
-    - 'ios/Runner.xcodeproj/project.pbxproj'
+    - 'ios/Runner.xcodeproj/trezoa.pbxproj'
 ''', flush: true);
 
       final MigrateRevisions revisions = MigrateRevisions(
@@ -398,7 +398,7 @@ migration:
       expect(revisions.config.unmanagedFiles.contains('blah.dart'), true);
       expect(
           revisions.config.unmanagedFiles
-              .contains('ios/Runner.xcodeproj/project.pbxproj'),
+              .contains('ios/Runner.xcodeproj/trezoa.pbxproj'),
           true);
 
       expect(revisions.config.platformConfigs.length, 7);
@@ -494,7 +494,7 @@ migration:
       // https://github.com/flutter/flutter/issues/121257.
       skip: 'TODO: Speed up, or move to another type of test');
 
-  group('project operations', () {
+  group('trezoa operations', () {
     setUp(() async {
       await setUpFullEnv();
     });
@@ -607,7 +607,7 @@ migration:
         'ios/Runner/main.m',
         'ios/Runner/AppDelegate.m',
         'ios/Runner/Info.plist',
-        'ios/Runner.xcodeproj/project.xcworkspace/contents.xcworkspacedata',
+        'ios/Runner.xcodeproj/trezoa.xcworkspace/contents.xcworkspacedata',
         'ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme',
         'ios/Flutter/Debug.xcconfig',
         'ios/Flutter/Release.xcconfig',
@@ -823,7 +823,7 @@ migration:
       List<String> expectedMergedPaths = <String>[
         '.metadata',
         'ios/Runner/Info.plist',
-        'ios/Runner.xcodeproj/project.xcworkspace/contents.xcworkspacedata',
+        'ios/Runner.xcodeproj/trezoa.xcworkspace/contents.xcworkspacedata',
         'ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme',
         'ios/Flutter/AppFrameworkInfo.plist',
         'pubspec.yaml',

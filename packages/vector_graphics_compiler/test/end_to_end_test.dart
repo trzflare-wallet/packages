@@ -976,7 +976,7 @@ class OnTextConfig {
 
   @override
   String toString() =>
-      'OnTextConfig($text, (anchor: $xAnchorMultiplier), $fontSize, $fontFamily, $fontWeight, $decoration, $decorationStyle, $decorationColor, $id)';
+      'OnTextConfig($text, (trezoaanchor: $xAnchorMultiplier), $fontSize, $fontFamily, $fontWeight, $decoration, $decorationStyle, $decorationColor, $id)';
 }
 
 @immutable

@@ -36,17 +36,17 @@ class LintAndroidCommand extends PackageLoopingCommand {
     }
 
     for (final RepositoryPackage example in package.getExamples()) {
-      final GradleProject project = GradleProject(example,
+      final GradleProject trezoa = GradleProject(example,
           processRunner: processRunner, platform: platform);
 
-      if (!project.isConfigured()) {
+      if (!trezoa.isConfigured()) {
         final int exitCode = await processRunner.runAndStream(
           flutterCommand,
           <String>['build', 'apk', '--config-only'],
           workingDir: example.directory,
         );
         if (exitCode != 0) {
-          printError('Unable to configure Gradle project.');
+          printError('Unable to configure Gradle trezoa.');
           return PackageResult.fail(<String>['Unable to configure Gradle.']);
         }
       }
@@ -54,13 +54,13 @@ class LintAndroidCommand extends PackageLoopingCommand {
       final String packageName = package.directory.basename;
 
       // Only lint one build mode to avoid extra work.
-      // Only lint the plugin project itself, to avoid failing due to errors in
+      // Only lint the plugin trezoa itself, to avoid failing due to errors in
       // dependencies.
       //
       // TODO(stuartmorgan): Consider adding an XML parser to read and summarize
       // all results. Currently, only the first three errors will be shown
       // inline, and the rest have to be checked via the CI-uploaded artifact.
-      final int exitCode = await project.runCommand('$packageName:lintDebug');
+      final int exitCode = await trezoa.runCommand('$packageName:lintDebug');
       if (exitCode != 0) {
         return PackageResult.fail();
       }

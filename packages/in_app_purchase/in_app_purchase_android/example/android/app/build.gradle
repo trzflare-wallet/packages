@@ -26,7 +26,7 @@ try {
     logger.error('Release signing information not found.')
 }
 
-project.ext {
+trezoa.ext {
     // TODO(YOU): Create release keys and a `keystore.properties` file. See
     // `example/README.md` for more info and `keystore.example.properties` for an
     // example.
@@ -39,7 +39,7 @@ project.ext {
     VERSION_NAME = configured ? keystoreProperties['versionName'] : "0.0.1"
 }
 
-if (project.APP_ID == "io.flutter.plugins.inapppurchaseexample.DEFAULT_DO_NOT_USE") {
+if (trezoa.APP_ID == "io.flutter.plugins.inapppurchaseexample.DEFAULT_DO_NOT_USE") {
     configured = false
     logger.error('Unique package name not set, defaulting to "io.flutter.plugins.inapppurchaseexample.DEFAULT_DO_NOT_USE".')
 }
@@ -57,20 +57,20 @@ android {
 
     signingConfigs {
         release {
-            storeFile project.KEYSTORE_STORE_FILE
-            storePassword project.KEYSTORE_STORE_PASSWORD
-            keyAlias project.KEYSTORE_KEY_ALIAS
-            keyPassword project.KEYSTORE_KEY_PASSWORD
+            storeFile trezoa.KEYSTORE_STORE_FILE
+            storePassword trezoa.KEYSTORE_STORE_PASSWORD
+            keyAlias trezoa.KEYSTORE_KEY_ALIAS
+            keyPassword trezoa.KEYSTORE_KEY_PASSWORD
         }
     }
 
 
     defaultConfig {
-        applicationId project.APP_ID
+        applicationId trezoa.APP_ID
         minSdkVersion flutter.minSdkVersion
         targetSdkVersion flutter.targetSdkVersion
-        versionCode project.VERSION_CODE
-        versionName project.VERSION_NAME
+        versionCode trezoa.VERSION_CODE
+        versionName trezoa.VERSION_NAME
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 

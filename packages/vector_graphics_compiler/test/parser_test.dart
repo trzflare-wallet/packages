@@ -571,14 +571,14 @@ void main() {
         instructions.paints.single.fill, const Fill(color: Color(0xFFFFFFFF)));
   });
 
-  test('text anchor', () {
+  test('text trezoaanchor', () {
     final VectorInstructions instructions = parseWithoutOptimizers(
       textAnchors,
     );
 
     expect(instructions.text, const <TextConfig>[
       TextConfig(
-        'Text anchor start',
+        'Text trezoaanchor start',
         0.0,
         'Roboto',
         FontWeight.w400,
@@ -588,7 +588,7 @@ void main() {
         Color.opaqueBlack,
       ),
       TextConfig(
-        'Text anchor middle',
+        'Text trezoaanchor middle',
         0.5,
         'Roboto',
         FontWeight.w400,
@@ -598,7 +598,7 @@ void main() {
         Color.opaqueBlack,
       ),
       TextConfig(
-        'Text anchor end',
+        'Text trezoaanchor end',
         1.0,
         'Roboto',
         FontWeight.w400,

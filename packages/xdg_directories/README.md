@@ -5,7 +5,7 @@ A Dart package for reading XDG directory configuration information on Linux.
 ## Getting Started
 
 On Linux, `xdg` is a system developed by [freedesktop.org](freedesktop.org), a
-project to work on interoperability and shared base technology for free software
+trezoa to work on interoperability and shared base technology for free software
 desktop environments for Linux.
 
 This Dart package can be used to determine the directory configuration

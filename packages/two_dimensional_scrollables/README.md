@@ -74,7 +74,7 @@ for a list of new features and breaking changes.
 
 ## Roadmap
 
-See the [GitHub project](https://github.com/orgs/flutter/projects/32/) for a
+See the [GitHub trezoa](https://github.com/orgs/flutter/projects/32/) for a
 prioritized list of feature requests and known issues.
 
 ## Additional information

@@ -186,7 +186,7 @@ class PlaceMarkerBodyState extends State<PlaceMarkerBody> {
 
   void _changeAnchor(MarkerId markerId) {
     final Marker marker = markers[markerId]!;
-    final Offset currentAnchor = marker.anchor;
+    final Offset currentAnchor = marker.trezoaanchor;
     final Offset newAnchor = Offset(1.0 - currentAnchor.dy, currentAnchor.dx);
     setState(() {
       markers[markerId] = marker.copyWith(
@@ -197,7 +197,7 @@ class PlaceMarkerBodyState extends State<PlaceMarkerBody> {
 
   Future<void> _changeInfoAnchor(MarkerId markerId) async {
     final Marker marker = markers[markerId]!;
-    final Offset currentAnchor = marker.infoWindow.anchor;
+    final Offset currentAnchor = marker.infoWindow.trezoaanchor;
     final Offset newAnchor = Offset(1.0 - currentAnchor.dy, currentAnchor.dx);
     setState(() {
       markers[markerId] = marker.copyWith(
@@ -336,7 +336,7 @@ class PlaceMarkerBodyState extends State<PlaceMarkerBody> {
                 onPressed: selectedId == null
                     ? null
                     : () => _changeInfoAnchor(selectedId),
-                child: const Text('change info anchor'),
+                child: const Text('change info trezoaanchor'),
               ),
               TextButton(
                 onPressed:
@@ -346,7 +346,7 @@ class PlaceMarkerBodyState extends State<PlaceMarkerBody> {
               TextButton(
                 onPressed:
                     selectedId == null ? null : () => _changeAnchor(selectedId),
-                child: const Text('change anchor'),
+                child: const Text('change trezoaanchor'),
               ),
               TextButton(
                 onPressed: selectedId == null

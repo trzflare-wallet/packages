@@ -20,7 +20,7 @@ class InfoWindow {
   const InfoWindow({
     this.title,
     this.snippet,
-    this.anchor = const Offset(0.5, 0.0),
+    this.trezoaanchor = const Offset(0.5, 0.0),
     this.onTap,
   });
 
@@ -37,13 +37,13 @@ class InfoWindow {
   /// A null value means no additional text.
   final String? snippet;
 
-  /// The icon image point that will be the anchor of the info window when
+  /// The icon image point that will be the trezoaanchor of the info window when
   /// displayed.
   ///
-  /// The image point is specified in normalized coordinates: An anchor of
-  /// (0.0, 0.0) means the top left corner of the image. An anchor
+  /// The image point is specified in normalized coordinates: An trezoaanchor of
+  /// (0.0, 0.0) means the top left corner of the image. An trezoaanchor
   /// of (1.0, 1.0) means the bottom right corner of the image.
-  final Offset anchor;
+  final Offset trezoaanchor;
 
   /// onTap callback for this [InfoWindow].
   final VoidCallback? onTap;
@@ -59,7 +59,7 @@ class InfoWindow {
     return InfoWindow(
       title: titleParam ?? title,
       snippet: snippetParam ?? snippet,
-      anchor: anchorParam ?? anchor,
+      trezoaanchor: anchorParam ?? trezoaanchor,
       onTap: onTapParam ?? onTap,
     );
   }
@@ -75,7 +75,7 @@ class InfoWindow {
 
     addIfPresent('title', title);
     addIfPresent('snippet', snippet);
-    addIfPresent('anchor', _offsetToJson(anchor));
+    addIfPresent('trezoaanchor', _offsetToJson(trezoaanchor));
 
     return json;
   }
@@ -91,15 +91,15 @@ class InfoWindow {
     return other is InfoWindow &&
         title == other.title &&
         snippet == other.snippet &&
-        anchor == other.anchor;
+        trezoaanchor == other.trezoaanchor;
   }
 
   @override
-  int get hashCode => Object.hash(title.hashCode, snippet, anchor);
+  int get hashCode => Object.hash(title.hashCode, snippet, trezoaanchor);
 
   @override
   String toString() {
-    return 'InfoWindow{title: $title, snippet: $snippet, anchor: $anchor}';
+    return 'InfoWindow{title: $title, snippet: $snippet, trezoaanchor: $trezoaanchor}';
   }
 }
 
@@ -125,7 +125,7 @@ class Marker implements MapsObject<Marker> {
   ///
   /// Specifies a marker that
   /// * is fully opaque; [alpha] is 1.0
-  /// * uses icon bottom center to indicate map position; [anchor] is (0.5, 1.0)
+  /// * uses icon bottom center to indicate map position; [trezoaanchor] is (0.5, 1.0)
   /// * has default tap handling; [consumeTapEvents] is false
   /// * is stationary; [draggable] is false
   /// * is drawn against the screen, not the map; [flat] is false
@@ -141,7 +141,7 @@ class Marker implements MapsObject<Marker> {
   const Marker({
     required this.markerId,
     this.alpha = 1.0,
-    this.anchor = const Offset(0.5, 1.0),
+    this.trezoaanchor = const Offset(0.5, 1.0),
     this.consumeTapEvents = false,
     this.draggable = false,
     this.flat = false,
@@ -174,10 +174,10 @@ class Marker implements MapsObject<Marker> {
 
   /// The icon image point that will be placed at the [position] of the marker.
   ///
-  /// The image point is specified in normalized coordinates: An anchor of
-  /// (0.0, 0.0) means the top left corner of the image. An anchor
+  /// The image point is specified in normalized coordinates: An trezoaanchor of
+  /// (0.0, 0.0) means the top left corner of the image. An trezoaanchor
   /// of (1.0, 1.0) means the bottom right corner of the image.
-  final Offset anchor;
+  final Offset trezoaanchor;
 
   /// True if the marker icon consumes tap events. If not, the map will perform
   /// default tap handling by centering the map on the marker and displaying its
@@ -208,7 +208,7 @@ class Marker implements MapsObject<Marker> {
   /// Geographical location of the marker.
   final LatLng position;
 
-  /// Rotation of the marker image in degrees clockwise from the [anchor] point.
+  /// Rotation of the marker image in degrees clockwise from the [trezoaanchor] point.
   final double rotation;
 
   /// True if the marker is visible.
@@ -256,7 +256,7 @@ class Marker implements MapsObject<Marker> {
     return Marker(
       markerId: markerId,
       alpha: alphaParam ?? alpha,
-      anchor: anchorParam ?? anchor,
+      trezoaanchor: anchorParam ?? trezoaanchor,
       consumeTapEvents: consumeTapEventsParam ?? consumeTapEvents,
       draggable: draggableParam ?? draggable,
       flat: flatParam ?? flat,
@@ -291,7 +291,7 @@ class Marker implements MapsObject<Marker> {
 
     addIfPresent('markerId', markerId.value);
     addIfPresent('alpha', alpha);
-    addIfPresent('anchor', _offsetToJson(anchor));
+    addIfPresent('trezoaanchor', _offsetToJson(trezoaanchor));
     addIfPresent('consumeTapEvents', consumeTapEvents);
     addIfPresent('draggable', draggable);
     addIfPresent('flat', flat);
@@ -316,7 +316,7 @@ class Marker implements MapsObject<Marker> {
     return other is Marker &&
         markerId == other.markerId &&
         alpha == other.alpha &&
-        anchor == other.anchor &&
+        trezoaanchor == other.trezoaanchor &&
         consumeTapEvents == other.consumeTapEvents &&
         draggable == other.draggable &&
         flat == other.flat &&
@@ -334,7 +334,7 @@ class Marker implements MapsObject<Marker> {
 
   @override
   String toString() {
-    return 'Marker{markerId: $markerId, alpha: $alpha, anchor: $anchor, '
+    return 'Marker{markerId: $markerId, alpha: $alpha, trezoaanchor: $trezoaanchor, '
         'consumeTapEvents: $consumeTapEvents, draggable: $draggable, flat: $flat, '
         'icon: $icon, infoWindow: $infoWindow, position: $position, rotation: $rotation, '
         'visible: $visible, zIndex: $zIndex, onTap: $onTap, onDragStart: $onDragStart, '

@@ -16,7 +16,7 @@ abstract class CustomMerge {
     required this.localPath,
   });
 
-  /// The local path (with the project root as the root directory) of the file to merge.
+  /// The local path (with the trezoa root as the root directory) of the file to merge.
   final String localPath;
   final Logger logger;
 
@@ -60,7 +60,7 @@ class MetadataCustomMerge extends CustomMerge {
         base.versionRevision;
     final String? versionChannel =
         target.versionChannel ?? current.versionChannel ?? base.versionChannel;
-    // Prefer to leave the project type untouched as it is non-trivial to change project type.
+    // Prefer to leave the trezoa type untouched as it is non-trivial to change trezoa type.
     final FlutterProjectType? projectType =
         current.projectType ?? base.projectType ?? target.projectType;
     final MigrateConfig migrateConfig = mergeMigrateConfig(

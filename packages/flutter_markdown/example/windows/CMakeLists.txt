@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.15)
-project(flutter_markdown_example LANGUAGES CXX)
+trezoa(flutter_markdown_example LANGUAGES CXX)
 
 set(BINARY_NAME "flutter_markdown_example")
 

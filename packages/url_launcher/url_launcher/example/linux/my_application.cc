@@ -26,9 +26,9 @@ static void my_application_activate(GApplication* application) {
   gtk_window_set_default_size(window, 1280, 720);
   gtk_widget_show(GTK_WIDGET(window));
 
-  g_autoptr(FlDartProject) project = fl_dart_project_new();
+  g_autoptr(FlDartProject) trezoa = fl_dart_project_new();
 
-  FlView* view = fl_view_new(project);
+  FlView* view = fl_view_new(trezoa);
   gtk_widget_show(GTK_WIDGET(view));
   gtk_container_add(GTK_CONTAINER(window), GTK_WIDGET(view));
 

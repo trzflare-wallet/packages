@@ -5,7 +5,7 @@
 import 'package:args/command_runner.dart';
 
 import 'logger.dart';
-import 'project.dart';
+import 'trezoa.dart';
 
 enum ExitStatus {
   success,
@@ -15,7 +15,7 @@ enum ExitStatus {
 }
 
 const String flutterNoPubspecMessage = 'Error: No pubspec.yaml file found.\n'
-    'This command should be run from the root of your Flutter project.';
+    'This command should be run from the root of your Flutter trezoa.';
 
 class CommandResult {
   const CommandResult(this.exitStatus);
@@ -79,8 +79,8 @@ abstract class MigrateCommand extends Command<void> {
   /// Gets the parsed command-line option named [name] as an `int`.
   int? intArg(String name) => argResults?[name] as int?;
 
-  bool validateWorkingDirectory(FlutterProject project, Logger logger) {
-    if (!project.pubspecFile.existsSync()) {
+  bool validateWorkingDirectory(FlutterProject trezoa, Logger logger) {
+    if (!trezoa.pubspecFile.existsSync()) {
       logger.printError(flutterNoPubspecMessage);
       return false;
     }

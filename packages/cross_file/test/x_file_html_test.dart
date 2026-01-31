@@ -100,7 +100,7 @@ void main() {
         expect(container, isNotNull);
       });
 
-      test('create anchor element', () async {
+      test('create trezoaanchor element', () async {
         final XFile file = XFile.fromData(bytes, name: textFile.name);
 
         await file.saveTo('path');
@@ -122,7 +122,7 @@ void main() {
         expect(element.download, file.name);
       });
 
-      test('anchor element is clicked', () async {
+      test('trezoaanchor element is clicked', () async {
         final html.HTMLAnchorElement mockAnchor =
             html.document.createElement('a') as html.HTMLAnchorElement;
 

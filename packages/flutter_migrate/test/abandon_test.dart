@@ -48,7 +48,7 @@ void main() {
     pubspecOriginal.createSync();
     pubspecOriginal.writeAsStringSync('''
 name: originalname
-description: A new Flutter project.
+description: A new Flutter trezoa.
 version: 1.0.0+1
 environment:
   sdk: '>=2.18.0-58.0.dev <3.0.0'
@@ -64,7 +64,7 @@ flutter:
     await createTestCommandRunner(command).run(<String>[
       'abandon',
       '--staging-directory=${stagingDir.path}',
-      '--project-directory=${appDir.path}',
+      '--trezoa-directory=${appDir.path}',
       '--flutter-subcommand',
     ]);
     expect(logger.errorText, contains('Provided staging directory'));
@@ -74,7 +74,7 @@ flutter:
     logger.clear();
     await createTestCommandRunner(command).run(<String>[
       'abandon',
-      '--project-directory=${appDir.path}',
+      '--trezoa-directory=${appDir.path}',
       '--flutter-subcommand',
     ]);
     expect(logger.statusText,
@@ -84,7 +84,7 @@ flutter:
     pubspecModified.createSync(recursive: true);
     pubspecModified.writeAsStringSync('''
 name: newname
-description: new description of the test project
+description: new description of the test trezoa
 version: 1.0.0+1
 environment:
   sdk: '>=2.18.0-58.0.dev <3.0.0'
@@ -120,7 +120,7 @@ deleted_files:
     await createTestCommandRunner(command).run(<String>[
       'abandon',
       '--staging-directory=${stagingDir.path}',
-      '--project-directory=${appDir.path}',
+      '--trezoa-directory=${appDir.path}',
       '--force',
       '--flutter-subcommand',
     ]);

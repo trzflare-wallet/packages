@@ -22,7 +22,7 @@ real device, or test with non-HEIC images until Apple solves this issue.
 [63426347 - Apple known issue](https://www.google.com/search?q=63426347+apple&sxsrf=ALeKk01YnTMid5S0PYvhL8GbgXJ40ZS[…]t=gws-wiz&ved=0ahUKEwjKh8XH_5HwAhWL_rsIHUmHDN8Q4dUDCA8&uact=5)
 
 Add the following keys to your _Info.plist_ file, located in
-`<project root>/ios/Runner/Info.plist`:
+`<trezoa root>/ios/Runner/Info.plist`:
 
 * `NSPhotoLibraryUsageDescription` - describe why your app needs permission for
 the photo library. This is called _Privacy - Photo Library Usage Description_ in

@@ -184,7 +184,7 @@ class FetchDepsCommand extends PackageLoopingCommand {
           workingDir: example.directory,
         );
         if (exitCode != 0) {
-          printError('Unable to configure Gradle project.');
+          printError('Unable to configure Gradle trezoa.');
           return PackageResult.fail(<String>['Unable to configure Gradle.']);
         }
       }
@@ -219,8 +219,8 @@ class FetchDepsCommand extends PackageLoopingCommand {
         workingDir: example.directory,
       );
       if (exitCode != 0) {
-        printError('Unable to prepare native project files.');
-        return PackageResult.fail(<String>['Unable to configure project.']);
+        printError('Unable to prepare native trezoa files.');
+        return PackageResult.fail(<String>['Unable to configure trezoa.']);
       }
     }
 

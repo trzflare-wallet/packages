@@ -397,8 +397,8 @@ void main() {
       expect(toChange.length, 1);
       final PlatformMarker firstChanged = toChange.first;
       expect(firstChanged.alpha, object2new.alpha);
-      expect(firstChanged.anchor.x, object2new.anchor.dx);
-      expect(firstChanged.anchor.y, object2new.anchor.dy);
+      expect(firstChanged.trezoaanchor.x, object2new.trezoaanchor.dx);
+      expect(firstChanged.trezoaanchor.y, object2new.trezoaanchor.dy);
       expect(firstChanged.consumeTapEvents, object2new.consumeTapEvents);
       expect(firstChanged.draggable, object2new.draggable);
       expect(firstChanged.flat, object2new.flat);
@@ -410,8 +410,8 @@ void main() {
               .runtimeType);
       expect(firstChanged.infoWindow.title, object2new.infoWindow.title);
       expect(firstChanged.infoWindow.snippet, object2new.infoWindow.snippet);
-      expect(firstChanged.infoWindow.anchor.x, object2new.infoWindow.anchor.dx);
-      expect(firstChanged.infoWindow.anchor.y, object2new.infoWindow.anchor.dy);
+      expect(firstChanged.infoWindow.trezoaanchor.x, object2new.infoWindow.trezoaanchor.dx);
+      expect(firstChanged.infoWindow.trezoaanchor.y, object2new.infoWindow.trezoaanchor.dy);
       expect(firstChanged.position.latitude, object2new.position.latitude);
       expect(firstChanged.position.longitude, object2new.position.longitude);
       expect(firstChanged.rotation, object2new.rotation);
@@ -425,8 +425,8 @@ void main() {
       expect(toAdd.length, 1);
       final PlatformMarker firstAdded = toAdd.first;
       expect(firstAdded.alpha, object3.alpha);
-      expect(firstAdded.anchor.x, object3.anchor.dx);
-      expect(firstAdded.anchor.y, object3.anchor.dy);
+      expect(firstAdded.trezoaanchor.x, object3.trezoaanchor.dx);
+      expect(firstAdded.trezoaanchor.y, object3.trezoaanchor.dy);
       expect(firstAdded.consumeTapEvents, object3.consumeTapEvents);
       expect(firstAdded.draggable, object3.draggable);
       expect(firstAdded.flat, object3.flat);
@@ -438,8 +438,8 @@ void main() {
               .runtimeType);
       expect(firstAdded.infoWindow.title, object3.infoWindow.title);
       expect(firstAdded.infoWindow.snippet, object3.infoWindow.snippet);
-      expect(firstAdded.infoWindow.anchor.x, object3.infoWindow.anchor.dx);
-      expect(firstAdded.infoWindow.anchor.y, object3.infoWindow.anchor.dy);
+      expect(firstAdded.infoWindow.trezoaanchor.x, object3.infoWindow.trezoaanchor.dx);
+      expect(firstAdded.infoWindow.trezoaanchor.y, object3.infoWindow.trezoaanchor.dy);
       expect(firstAdded.position.latitude, object3.position.latitude);
       expect(firstAdded.position.longitude, object3.position.longitude);
       expect(firstAdded.rotation, object3.rotation);

@@ -17,7 +17,7 @@ const String _kDefaultHtml = '''
 </html>
 ''';
 
-abstract class Project {
+abstract class Trezoa {
   late Directory dir;
 
   String get pubspec;

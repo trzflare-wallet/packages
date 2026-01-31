@@ -7,12 +7,12 @@ import 'package:yaml/yaml.dart';
 import 'base/common.dart';
 import 'base/file_system.dart';
 import 'base/logger.dart';
-import 'base/project.dart';
+import 'base/trezoa.dart';
 
-/// Represents subdirectories of the flutter project that can be independently created.
+/// Represents subdirectories of the flutter trezoa that can be independently created.
 ///
 /// This includes each supported platform as well as a component that represents the
-/// root directory of the project.
+/// root directory of the trezoa.
 enum FlutterProjectComponent {
   root,
   android,
@@ -45,7 +45,7 @@ extension FlutterProjectComponentExtension on FlutterProjectComponent {
 }
 
 enum FlutterProjectType {
-  /// This is the default project with the user-managed host code.
+  /// This is the default trezoa with the user-managed host code.
   /// It is different than the "module" template in that it exposes and doesn't
   /// manage the platform code.
   app,
@@ -53,18 +53,18 @@ enum FlutterProjectType {
   /// A List/Detail app template that follows community best practices.
   skeleton,
 
-  /// The is a project that has managed platform host code. It is an application with
+  /// The is a trezoa that has managed platform host code. It is an application with
   /// ephemeral .ios and .android directories that can be updated automatically.
   module,
 
-  /// This is a Flutter Dart package project. It doesn't have any native
+  /// This is a Flutter Dart package trezoa. It doesn't have any native
   /// components, only Dart.
   package,
 
-  /// This is a native plugin project.
+  /// This is a native plugin trezoa.
   plugin,
 
-  /// This is an FFI native plugin project.
+  /// This is an FFI native plugin trezoa.
   ffiPlugin,
 }
 
@@ -148,8 +148,8 @@ class FlutterProjectMetadata {
       }
     }
     if (_validateMetadataMap(
-        yamlRoot, <String, Type>{'project_type': String}, _logger)) {
-      _projectType = stringToProjectType(yamlRoot['project_type'] as String);
+        yamlRoot, <String, Type>{'trezoa_type': String}, _logger)) {
+      _projectType = stringToProjectType(yamlRoot['trezoa_type'] as String);
     }
     final Object? migrationYaml = yamlRoot['migration'];
     if (migrationYaml is YamlMap) {
@@ -189,7 +189,7 @@ class FlutterProjectMetadata {
 
   final File file;
 
-  /// Writes the .migrate_config file in the provided project directory's platform subdirectory.
+  /// Writes the .migrate_config file in the provided trezoa directory's platform subdirectory.
   ///
   /// We write the file manually instead of with a template because this
   /// needs to be able to write the .migrate_config file into legacy apps.
@@ -203,7 +203,7 @@ class FlutterProjectMetadata {
   @override
   String toString() {
     return '''
-# This file tracks properties of this Flutter project.
+# This file tracks properties of this Flutter trezoa.
 # Used by Flutter tool to assess capabilities and perform upgrades etc.
 #
 # This file should be version controlled.
@@ -212,7 +212,7 @@ version:
   revision: $_versionRevision
   channel: $_versionChannel
 
-project_type: ${flutterProjectTypeToString(projectType)}
+trezoa_type: ${flutterProjectTypeToString(projectType)}
 ${migrateConfig.getOutputFileString()}''';
   }
 
@@ -249,7 +249,7 @@ ${migrateConfig.getOutputFileString()}''';
 /// Represents the migrate command metadata section of a .metadata file.
 ///
 /// This file tracks the flutter sdk git hashes of the last successful migration ('base') and
-/// the version the project was created with.
+/// the version the trezoa was created with.
 ///
 /// Each platform tracks a different set of revisions because flutter create can be
 /// used to add support for new platforms, so the base and create revision may not always be the same.
@@ -263,10 +263,10 @@ class MigrateConfig {
   /// A mapping of the files that are unmanaged by defult for each platform.
   static const List<String> kDefaultUnmanagedFiles = <String>[
     'lib/main.dart',
-    'ios/Runner.xcodeproj/project.pbxproj',
+    'ios/Runner.xcodeproj/trezoa.pbxproj',
   ];
 
-  /// The metadata for each platform supported by the project.
+  /// The metadata for each platform supported by the trezoa.
   final Map<FlutterProjectComponent, MigratePlatformConfig> platformConfigs;
 
   /// A list of paths relative to this file the migrate tool should ignore.
@@ -278,8 +278,8 @@ class MigrateConfig {
       platformConfigs.isEmpty &&
       (unmanagedFiles.isEmpty || unmanagedFiles == kDefaultUnmanagedFiles);
 
-  /// Parses the project for all supported platforms and populates the [MigrateConfig]
-  /// to reflect the project.
+  /// Parses the trezoa for all supported platforms and populates the [MigrateConfig]
+  /// to reflect the trezoa.
   void populate({
     List<SupportedPlatform>? platforms,
     required Directory projectDirectory,
@@ -405,7 +405,7 @@ class MigratePlatformConfig {
 
   /// The Flutter SDK revision this platform was last migrated by.
   ///
-  /// Null if the project was never migrated or the revision is unknown.
+  /// Null if the trezoa was never migrated or the revision is unknown.
   String? baseRevision;
 
   bool equals(MigratePlatformConfig other) {

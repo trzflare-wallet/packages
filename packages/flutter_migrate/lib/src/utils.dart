@@ -107,7 +107,7 @@ class MigrateUtils {
 
     final List<String> cmdArgs = <String>['$flutterBinPath/flutter', 'create'];
     if (!legacyNameParameter) {
-      cmdArgs.add('--project-name=$name');
+      cmdArgs.add('--trezoa-name=$name');
     }
     cmdArgs.add('--android-language=$androidLanguage');
     cmdArgs.add('--ios-language=$iosLanguage');
@@ -145,9 +145,9 @@ class MigrateUtils {
         iterationsAllowed: iterationsAllowed--,
       );
     }
-    // Old versions of the tool does not include the project-name option.
+    // Old versions of the tool does not include the trezoa-name option.
     if ((result.stderr as String)
-        .contains('Could not find an option named "project-name".')) {
+        .contains('Could not find an option named "trezoa-name".')) {
       return createFromTemplates(
         flutterBinPath,
         name: name,
@@ -274,7 +274,7 @@ class MigrateUtils {
     checkForErrors(result, commandDescription: cmdArgs.join(' '));
   }
 
-  /// Runs `./gradlew tasks` in the android directory of a flutter project.
+  /// Runs `./gradlew tasks` in the android directory of a flutter trezoa.
   Future<void> gradlewTasks(String workingDirectory) async {
     final String baseCommand = isWindows ? 'gradlew.bat' : './gradlew';
     final List<String> cmdArgs = <String>[baseCommand, 'tasks'];
@@ -332,7 +332,7 @@ Future<bool> gitRepoExists(
     return true;
   }
   logger.printStatus(
-      'Project is not a git repo. Please initialize a git repo and try again.');
+      'Trezoa is not a git repo. Please initialize a git repo and try again.');
   printCommand('git init', logger);
   return false;
 }
@@ -341,7 +341,7 @@ Future<bool> hasUncommittedChanges(
     String projectDirectory, Logger logger, MigrateUtils migrateUtils) async {
   if (await migrateUtils.hasUncommittedChanges(projectDirectory)) {
     logger.printStatus(
-        'There are uncommitted changes in your project. Please git commit, abandon, or stash your changes before trying again.');
+        'There are uncommitted changes in your trezoa. Please git commit, abandon, or stash your changes before trying again.');
     logger.printStatus('You may commit your changes using');
     printCommand('git add .', logger, newlineAfter: false);
     printCommand('git commit -m "<message>"', logger);
@@ -420,7 +420,7 @@ abstract class MergeResult {
   /// The exitcode of the merge command.
   int exitCode;
 
-  /// The local path relative to the project root of the file.
+  /// The local path relative to the trezoa root of the file.
   String localPath;
 }
 

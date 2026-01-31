@@ -908,7 +908,7 @@ distributionUrl=https\://services.gradle.org/distributions/gradle-7.6.1-all.zip
         buildGradleFile.writeAsStringSync('''
 android {
     // Conditional for compatibility with AGP <4.2.
-    if (project.android.hasProperty("namespace")) {
+    if (trezoa.android.hasProperty("namespace")) {
         namespace 'io.flutter.plugins.pathprovider'
     }
     ${checkForDeprecatedCompileSdkVersion ? 'compileSdkVersion' : 'compileSdk'} $oldCompileSdkVersion

@@ -13,22 +13,22 @@ allprojects {
 
 rootProject.buildDir = '../build'
 subprojects {
-    project.buildDir = "${rootProject.buildDir}/${project.name}"
+    trezoa.buildDir = "${rootProject.buildDir}/${trezoa.name}"
 }
 subprojects {
-    project.evaluationDependsOn(':app')
+    trezoa.evaluationDependsOn(':app')
 }
 
 tasks.register("clean", Delete) {
     delete rootProject.buildDir
 }
 
-// Build the plugin project with warnings enabled. This is here rather than
+// Build the plugin trezoa with warnings enabled. This is here rather than
 // in the plugin itself to avoid breaking clients that have different
-// warnings (e.g., deprecation warnings from a newer SDK than this project
+// warnings (e.g., deprecation warnings from a newer SDK than this trezoa
 // builds with).
 gradle.projectsEvaluated {
-    project(":in_app_purchase_android") {
+    trezoa(":in_app_purchase_android") {
         tasks.withType(JavaCompile) {
             options.compilerArgs << "-Xlint:all" << "-Werror"
         }

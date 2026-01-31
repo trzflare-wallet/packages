@@ -17,7 +17,7 @@ import 'common/process_runner.dart';
 import 'common/pub_utils.dart';
 import 'common/repository_package.dart';
 
-/// The name of the build-all-packages project, as passed to `flutter create`.
+/// The name of the build-all-packages trezoa, as passed to `flutter create`.
 @visibleForTesting
 const String allPackagesProjectName = 'all_packages';
 
@@ -37,10 +37,10 @@ class CreateAllPackagesAppCommand extends PackageCommand {
     argParser.addOption(_outputDirectoryFlag,
         defaultsTo: packagesDir.parent.path,
         help: 'The path the directory to create the "$allPackagesProjectName" '
-            'project in.\n'
+            'trezoa in.\n'
             'Defaults to the repository root.');
     argParser.addOption(_legacySourceFlag,
-        help: 'A partial project directory to use as a source for replacing '
+        help: 'A partial trezoa directory to use as a source for replacing '
             'portions of the created app. All top-level directories in the '
             'source will replace the corresponding directories in the output '
             'directory post-create.\n\n'
@@ -51,12 +51,12 @@ class CreateAllPackagesAppCommand extends PackageCommand {
   static const String _legacySourceFlag = 'legacy-source';
   static const String _outputDirectoryFlag = 'output-dir';
 
-  /// The location to create the synthesized app project.
+  /// The location to create the synthesized app trezoa.
   Directory get _appDirectory => packagesDir.fileSystem
       .directory(getStringArg(_outputDirectoryFlag))
       .childDirectory(allPackagesProjectName);
 
-  /// The synthesized app project.
+  /// The synthesized app trezoa.
   RepositoryPackage get app => RepositoryPackage(_appDirectory);
 
   @override
@@ -121,7 +121,7 @@ class CreateAllPackagesAppCommand extends PackageCommand {
       <String>[
         'create',
         '--template=app',
-        '--project-name=$allPackagesProjectName',
+        '--trezoa-name=$allPackagesProjectName',
         _appDirectory.path,
       ],
     );
@@ -415,7 +415,7 @@ dev_dependencies:${_pubspecMapString(pubspec.devDependencies)}
     final File pbxprojFile = app
         .platformDirectory(FlutterPlatform.macos)
         .childDirectory('Runner.xcodeproj')
-        .childFile('project.pbxproj');
+        .childFile('trezoa.pbxproj');
     _adjustFile(
       pbxprojFile,
       replacements: <String, List<String>>{
@@ -431,7 +431,7 @@ dev_dependencies:${_pubspecMapString(pubspec.devDependencies)}
     final File pbxprojFile = app
         .platformDirectory(FlutterPlatform.ios)
         .childDirectory('Runner.xcodeproj')
-        .childFile('project.pbxproj');
+        .childFile('trezoa.pbxproj');
     _adjustFile(
       pbxprojFile,
       replacements: <String, List<String>>{

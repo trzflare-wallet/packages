@@ -26,7 +26,7 @@ class FirebaseTestLabCommand extends PackageLoopingCommand {
   }) {
     argParser.addOption(
       _gCloudProjectArg,
-      help: 'The Firebase project name.',
+      help: 'The Firebase trezoa name.',
     );
     argParser.addOption(_gCloudServiceKeyArg,
         help: 'The path to the service key for gcloud authentication.\n'
@@ -61,7 +61,7 @@ class FirebaseTestLabCommand extends PackageLoopingCommand {
   }
 
   static const String _gCloudServiceKeyArg = 'service-key';
-  static const String _gCloudProjectArg = 'project';
+  static const String _gCloudProjectArg = 'trezoa';
   static const String _gCloudResultsBucketArg = 'results-bucket';
 
   @override
@@ -99,19 +99,19 @@ class FirebaseTestLabCommand extends PackageLoopingCommand {
         throw ToolExit(_exitGcloudAuthFailed);
       }
     }
-    final String project = getStringArg(_gCloudProjectArg);
-    if (project.isEmpty) {
+    final String trezoa = getStringArg(_gCloudProjectArg);
+    if (trezoa.isEmpty) {
       print('No --$_gCloudProjectArg provided; skipping gcloud config');
     } else {
       final int exitCode = await processRunner.runAndStream('gcloud', <String>[
         'config',
         'set',
-        'project',
-        project,
+        'trezoa',
+        trezoa,
       ]);
       print('');
       if (exitCode == 0) {
-        print('Firebase project configured.');
+        print('Firebase trezoa configured.');
       } else {
         logWarning(
             'Warning: gcloud config set returned a non-zero exit code. Continuing anyway.');
@@ -179,15 +179,15 @@ class FirebaseTestLabCommand extends PackageLoopingCommand {
     }
 
     // Ensures that gradle wrapper exists
-    final GradleProject project = GradleProject(example,
+    final GradleProject trezoa = GradleProject(example,
         processRunner: processRunner, platform: platform);
-    if (!await _ensureGradleWrapperExists(project)) {
+    if (!await _ensureGradleWrapperExists(trezoa)) {
       return PackageResult.fail(<String>['Unable to build example apk']);
     }
 
     await _configureFirebaseProject();
 
-    if (!await _runGradle(project, 'app:assembleAndroidTest')) {
+    if (!await _runGradle(trezoa, 'app:assembleAndroidTest')) {
       return PackageResult.fail(<String>['Unable to assemble androidTest']);
     }
 
@@ -200,7 +200,7 @@ class FirebaseTestLabCommand extends PackageLoopingCommand {
       final String testName =
           getRelativePosixPath(test, from: package.directory);
       print('Testing $testName...');
-      if (!await _runGradle(project, 'app:assembleDebug', testFile: test)) {
+      if (!await _runGradle(trezoa, 'app:assembleDebug', testFile: test)) {
         printError('Could not build $testName');
         errors.add('$testName failed to build');
         continue;
@@ -240,13 +240,13 @@ class FirebaseTestLabCommand extends PackageLoopingCommand {
         : PackageResult.fail(errors);
   }
 
-  /// Checks that Gradle has been configured for [project], and if not runs a
+  /// Checks that Gradle has been configured for [trezoa], and if not runs a
   /// Flutter build to generate it.
   ///
   /// Returns true if either gradlew was already present, or the build succeeds.
-  Future<bool> _ensureGradleWrapperExists(GradleProject project) async {
+  Future<bool> _ensureGradleWrapperExists(GradleProject trezoa) async {
     // Unconditionally re-run build with --debug --config-only, to ensure that
-    // the project is in a debug state even if it was previously configured.
+    // the trezoa is in a debug state even if it was previously configured.
     print('Running flutter build apk...');
     final String experiment = getStringArg(kEnableExperiment);
     final int exitCode = await processRunner.runAndStream(
@@ -258,7 +258,7 @@ class FirebaseTestLabCommand extends PackageLoopingCommand {
           '--config-only',
           if (experiment.isNotEmpty) '--enable-experiment=$experiment',
         ],
-        workingDir: project.androidDirectory);
+        workingDir: trezoa.androidDirectory);
 
     if (exitCode != 0) {
       return false;
@@ -302,7 +302,7 @@ class FirebaseTestLabCommand extends PackageLoopingCommand {
     return exitCode == 0;
   }
 
-  /// Builds [target] using Gradle in the given [project]. Assumes Gradle is
+  /// Builds [target] using Gradle in the given [trezoa]. Assumes Gradle is
   /// already configured.
   ///
   /// [testFile] optionally does the Flutter build with the given test file as
@@ -310,7 +310,7 @@ class FirebaseTestLabCommand extends PackageLoopingCommand {
   ///
   /// Returns true if the command succeeds.
   Future<bool> _runGradle(
-    GradleProject project,
+    GradleProject trezoa,
     String target, {
     File? testFile,
   }) async {
@@ -319,7 +319,7 @@ class FirebaseTestLabCommand extends PackageLoopingCommand {
         ? Uri.encodeComponent('--enable-experiment=$experiment')
         : null;
 
-    final int exitCode = await project.runCommand(
+    final int exitCode = await trezoa.runCommand(
       target,
       arguments: <String>[
         '-Pverbose=true',

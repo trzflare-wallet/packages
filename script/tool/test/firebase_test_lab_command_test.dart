@@ -104,7 +104,7 @@ public class MainActivityTest {
         'firebase-test-lab',
         '--results-bucket=a_bucket',
         '--service-key=/path/to/key',
-        '--project=a-project'
+        '--trezoa=a-trezoa'
       ]);
 
       expect(
@@ -138,7 +138,7 @@ public class MainActivityTest {
       final List<String> output = await runCapturingPrint(runner, <String>[
         'firebase-test-lab',
         '--results-bucket=a_bucket',
-        '--project=a-project',
+        '--trezoa=a-trezoa',
         '--service-key=/path/to/key',
         '--device',
         'model=redfin,version=30',
@@ -154,7 +154,7 @@ public class MainActivityTest {
         output,
         containsAllInOrder(<Matcher>[
           contains('Running for plugin1'),
-          contains('Firebase project configured.'),
+          contains('Firebase trezoa configured.'),
           contains('Testing example/integration_test/foo_test.dart...'),
           contains('Running for plugin2'),
           contains('Testing example/integration_test/bar_test.dart...'),
@@ -178,7 +178,7 @@ public class MainActivityTest {
                   .split(' '),
               null),
           ProcessCall(
-              'gcloud', 'config set project a-project'.split(' '), null),
+              'gcloud', 'config set trezoa a-trezoa'.split(' '), null),
           ProcessCall(
               '/packages/plugin1/example/android/gradlew',
               'app:assembleAndroidTest -Pverbose=true'.split(' '),

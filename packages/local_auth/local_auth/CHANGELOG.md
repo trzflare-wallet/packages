@@ -50,7 +50,7 @@
 
 ## 2.1.1
 
-* Replaces `USE_FINGERPRINT` permission with `USE_BIOMETRIC` in README and example project.
+* Replaces `USE_FINGERPRINT` permission with `USE_BIOMETRIC` in README and example trezoa.
 
 ## 2.1.0
 
@@ -244,7 +244,7 @@
 
 ## 0.6.0+2
 
-* Update and migrate iOS example project.
+* Update and migrate iOS example trezoa.
 * Define clang module for iOS.
 
 ## 0.6.0+1
@@ -325,7 +325,7 @@
 
 ## 0.1.1
 
-* Simplified and upgraded Android project template to Android SDK 27.
+* Simplified and upgraded Android trezoa template to Android SDK 27.
 * Updated package description.
 
 ## 0.1.0

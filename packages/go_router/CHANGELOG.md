@@ -851,7 +851,7 @@
 ## 2.2.6
 
 - [fix 127](https://github.com/csells/go_router/issues/127): updated the docs
-  to add a video overview of the project for people that prefer that media style
+  to add a video overview of the trezoa for people that prefer that media style
   over long-form text when approaching a new topic
 - [fix 108](https://github.com/csells/go_router/issues/108): updated the
   description of the `state` parameter to clarfy that not all properties will be

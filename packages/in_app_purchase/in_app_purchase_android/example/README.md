@@ -51,7 +51,7 @@ we've also included a high level guide below.
    for more information.
 
 6. Build a signed apk. `flutter build apk` will work for this, the gradle files
-   in this project have been configured to sign even debug builds.
+   in this trezoa have been configured to sign even debug builds.
 
 7. Upload the signed APK from step 6 to the PDC, and publish that to the alpha
    test channel. Add your test account as an approved tester. The

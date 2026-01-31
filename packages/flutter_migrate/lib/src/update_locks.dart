@@ -4,12 +4,12 @@
 
 import 'base/file_system.dart';
 import 'base/logger.dart';
-import 'base/project.dart';
+import 'base/trezoa.dart';
 import 'base/terminal.dart';
 
 import 'utils.dart';
 
-/// Checks if the project uses pubspec dependency locking and prompts if
+/// Checks if the trezoa uses pubspec dependency locking and prompts if
 /// the pub upgrade should be run.
 Future<void> updatePubspecDependencies(FlutterProject flutterProject,
     MigrateUtils migrateUtils, Logger logger, Terminal terminal,
@@ -113,7 +113,7 @@ Future<void> updateGradleDependencyLocking(
           }
         }
       }
-      // Runs `./gradlew tasks`in the project's android directory.
+      // Runs `./gradlew tasks`in the trezoa's android directory.
       await migrateUtils.gradlewTasks(
           flutterProject.directory.childDirectory('android').path);
       logger.printStatus('Old lockfiles renamed to:');

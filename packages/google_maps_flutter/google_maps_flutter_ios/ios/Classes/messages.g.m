@@ -628,18 +628,18 @@ static id GetNullableObjectAtIndex(NSArray<id> *array, NSInteger key) {
 @implementation FGMPlatformInfoWindow
 + (instancetype)makeWithTitle:(nullable NSString *)title
                       snippet:(nullable NSString *)snippet
-                       anchor:(FGMPlatformPoint *)anchor {
+                       trezoaanchor:(FGMPlatformPoint *)trezoaanchor {
   FGMPlatformInfoWindow *pigeonResult = [[FGMPlatformInfoWindow alloc] init];
   pigeonResult.title = title;
   pigeonResult.snippet = snippet;
-  pigeonResult.anchor = anchor;
+  pigeonResult.trezoaanchor = trezoaanchor;
   return pigeonResult;
 }
 + (FGMPlatformInfoWindow *)fromList:(NSArray<id> *)list {
   FGMPlatformInfoWindow *pigeonResult = [[FGMPlatformInfoWindow alloc] init];
   pigeonResult.title = GetNullableObjectAtIndex(list, 0);
   pigeonResult.snippet = GetNullableObjectAtIndex(list, 1);
-  pigeonResult.anchor = GetNullableObjectAtIndex(list, 2);
+  pigeonResult.trezoaanchor = GetNullableObjectAtIndex(list, 2);
   return pigeonResult;
 }
 + (nullable FGMPlatformInfoWindow *)nullableFromList:(NSArray<id> *)list {
@@ -649,7 +649,7 @@ static id GetNullableObjectAtIndex(NSArray<id> *array, NSInteger key) {
   return @[
     self.title ?: [NSNull null],
     self.snippet ?: [NSNull null],
-    self.anchor ?: [NSNull null],
+    self.trezoaanchor ?: [NSNull null],
   ];
 }
 @end
@@ -710,7 +710,7 @@ static id GetNullableObjectAtIndex(NSArray<id> *array, NSInteger key) {
 
 @implementation FGMPlatformMarker
 + (instancetype)makeWithAlpha:(double)alpha
-                       anchor:(FGMPlatformPoint *)anchor
+                       trezoaanchor:(FGMPlatformPoint *)trezoaanchor
              consumeTapEvents:(BOOL)consumeTapEvents
                     draggable:(BOOL)draggable
                          flat:(BOOL)flat
@@ -724,7 +724,7 @@ static id GetNullableObjectAtIndex(NSArray<id> *array, NSInteger key) {
              clusterManagerId:(nullable NSString *)clusterManagerId {
   FGMPlatformMarker *pigeonResult = [[FGMPlatformMarker alloc] init];
   pigeonResult.alpha = alpha;
-  pigeonResult.anchor = anchor;
+  pigeonResult.trezoaanchor = trezoaanchor;
   pigeonResult.consumeTapEvents = consumeTapEvents;
   pigeonResult.draggable = draggable;
   pigeonResult.flat = flat;
@@ -741,7 +741,7 @@ static id GetNullableObjectAtIndex(NSArray<id> *array, NSInteger key) {
 + (FGMPlatformMarker *)fromList:(NSArray<id> *)list {
   FGMPlatformMarker *pigeonResult = [[FGMPlatformMarker alloc] init];
   pigeonResult.alpha = [GetNullableObjectAtIndex(list, 0) doubleValue];
-  pigeonResult.anchor = GetNullableObjectAtIndex(list, 1);
+  pigeonResult.trezoaanchor = GetNullableObjectAtIndex(list, 1);
   pigeonResult.consumeTapEvents = [GetNullableObjectAtIndex(list, 2) boolValue];
   pigeonResult.draggable = [GetNullableObjectAtIndex(list, 3) boolValue];
   pigeonResult.flat = [GetNullableObjectAtIndex(list, 4) boolValue];
@@ -761,7 +761,7 @@ static id GetNullableObjectAtIndex(NSArray<id> *array, NSInteger key) {
 - (NSArray<id> *)toList {
   return @[
     @(self.alpha),
-    self.anchor ?: [NSNull null],
+    self.trezoaanchor ?: [NSNull null],
     @(self.consumeTapEvents),
     @(self.draggable),
     @(self.flat),

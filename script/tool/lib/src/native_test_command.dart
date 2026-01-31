@@ -323,19 +323,19 @@ this command.
       final String exampleName = example.displayName;
       _printRunningExampleTestsMessage(example, 'Android');
 
-      final GradleProject project = GradleProject(
+      final GradleProject trezoa = GradleProject(
         example,
         processRunner: processRunner,
         platform: platform,
       );
-      if (!project.isConfigured()) {
+      if (!trezoa.isConfigured()) {
         final int exitCode = await processRunner.runAndStream(
           flutterCommand,
           <String>['build', 'apk', '--config-only'],
           workingDir: example.directory,
         );
         if (exitCode != 0) {
-          printError('Unable to configure Gradle project.');
+          printError('Unable to configure Gradle trezoa.');
           failed = true;
           continue;
         }
@@ -350,7 +350,7 @@ this command.
         final List<String> pluginTestTask = <String>[
           if (!ranUnitTests) '$pluginName:$taskName'
         ];
-        final int exitCode = await project.runCommand('app:$taskName',
+        final int exitCode = await trezoa.runCommand('app:$taskName',
             additionalTasks: pluginTestTask);
         if (exitCode != 0) {
           printError('$exampleName unit tests failed.');
@@ -391,7 +391,7 @@ this command.
             'android-x64',
             'android-x86'
           ];
-          final int exitCode = await project.runCommand(
+          final int exitCode = await trezoa.runCommand(
             'app:connectedAndroidTest',
             arguments: <String>[
               '-Pandroid.testInstrumentationRunnerArguments.$filter',
@@ -441,7 +441,7 @@ this command.
   /// Runs all applicable tests for [plugin], printing status and returning
   /// the test result.
   ///
-  /// The tests targets must be added to the Xcode project of the example app,
+  /// The tests targets must be added to the Xcode trezoa of the example app,
   /// usually at "example/{ios,macos}/Runner.xcworkspace".
   Future<_PlatformResult> _runXcodeTests(
     RepositoryPackage plugin,
@@ -610,35 +610,35 @@ this command.
       arch = 'x64';
     }
     for (final RepositoryPackage example in plugin.getExamples()) {
-      CMakeProject project = CMakeProject(example.directory,
+      CMakeProject trezoa = CMakeProject(example.directory,
           buildMode: buildMode,
           processRunner: processRunner,
           platform: platform,
           arch: arch);
       if (platform.isWindows) {
-        if (arch == arm64DirName && !project.isConfigured()) {
+        if (arch == arm64DirName && !trezoa.isConfigured()) {
           // Check for x64, to handle builds newer than 3.13, but that don't yet
           // have https://github.com/flutter/flutter/issues/129807.
           // TODO(stuartmorgan): Remove this when CI no longer supports a
           // version of Flutter without the issue above fixed.
-          project = CMakeProject(example.directory,
+          trezoa = CMakeProject(example.directory,
               buildMode: buildMode,
               processRunner: processRunner,
               platform: platform,
               arch: x64DirName);
         }
-        if (!project.isConfigured()) {
+        if (!trezoa.isConfigured()) {
           // Check again without the arch subdirectory, since 3.13 doesn't
           // have it yet.
           // TODO(stuartmorgan): Remove this when CI no longer supports Flutter
           // 3.13.
-          project = CMakeProject(example.directory,
+          trezoa = CMakeProject(example.directory,
               buildMode: buildMode,
               processRunner: processRunner,
               platform: platform);
         }
       }
-      if (!project.isConfigured()) {
+      if (!trezoa.isConfigured()) {
         printError('ERROR: Run "flutter build" on ${example.displayName}, '
             'or run this tool\'s "build-examples" command, for the target '
             'platform before executing tests.');
@@ -649,13 +649,13 @@ this command.
       // By repository convention, example projects create an aggregate target
       // called 'unit_tests' that builds all unit tests (usually just an alias
       // for a specific test target).
-      final int exitCode = await project.runBuild('unit_tests');
+      final int exitCode = await trezoa.runBuild('unit_tests');
       if (exitCode != 0) {
         printError('${example.displayName} unit tests failed to build.');
         buildFailed = true;
       }
 
-      testBinaries.addAll(project.buildDirectory
+      testBinaries.addAll(trezoa.buildDirectory
           .listSync(recursive: true)
           .whereType<File>()
           .where(isTestBinary)

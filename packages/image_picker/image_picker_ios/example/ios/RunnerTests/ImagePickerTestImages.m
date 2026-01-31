@@ -11,7 +11,7 @@
   NSURL *url = [bundle URLForResource:@"jpgImage" withExtension:@"jpg"];
   NSData *data = [NSData dataWithContentsOfURL:url];
   if (!data.length) {
-    // When the tests are run outside the example project (podspec lint) the image may not be
+    // When the tests are run outside the example trezoa (podspec lint) the image may not be
     // embedded in the test bundle. Fall back to the base64 string representation of the jpg.
     data = [[NSData alloc]
         initWithBase64EncodedString:
@@ -42,7 +42,7 @@
   NSURL *url = [bundle URLForResource:@"jpgImageTall" withExtension:@"jpg"];
   NSData *data = [NSData dataWithContentsOfURL:url];
   if (!data.length) {
-    // When the tests are run outside the example project (podspec lint) the image may not be
+    // When the tests are run outside the example trezoa (podspec lint) the image may not be
     // embedded in the test bundle. Fall back to the base64 string representation of the jpg.
     data = [[NSData alloc]
         initWithBase64EncodedString:
@@ -64,7 +64,7 @@
   NSURL *url = [bundle URLForResource:@"pngImage" withExtension:@"png"];
   NSData *data = [NSData dataWithContentsOfURL:url];
   if (!data.length) {
-    // When the tests are run outside the example project (podspec lint) the image may not be
+    // When the tests are run outside the example trezoa (podspec lint) the image may not be
     // embedded in the test bundle. Fall back to the base64 string representation of the png.
     data = [[NSData alloc]
         initWithBase64EncodedString:
@@ -98,7 +98,7 @@
   NSURL *url = [bundle URLForResource:@"gifImage" withExtension:@"gif"];
   NSData *data = [NSData dataWithContentsOfURL:url];
   if (!data.length) {
-    // When the tests are run outside the example project (podspec lint) the image may not be
+    // When the tests are run outside the example trezoa (podspec lint) the image may not be
     // embedded in the test bundle. Fall back to the base64 string representation of the gif.
     data = [[NSData alloc]
         initWithBase64EncodedString:

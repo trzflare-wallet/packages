@@ -7,7 +7,7 @@ import 'package:process/process.dart';
 import '../base/command.dart';
 import '../base/file_system.dart';
 import '../base/logger.dart';
-import '../base/project.dart';
+import '../base/trezoa.dart';
 import '../base/terminal.dart';
 import '../environment.dart';
 import '../flutter_project_metadata.dart';
@@ -17,7 +17,7 @@ import '../update_locks.dart';
 import '../utils.dart';
 
 /// Migrate subcommand that checks the migrate working directory for unresolved conflicts and
-/// applies the staged changes to the project.
+/// applies the staged changes to the trezoa.
 class MigrateApplyCommand extends MigrateCommand {
   MigrateApplyCommand({
     bool verbose = false,
@@ -37,13 +37,13 @@ class MigrateApplyCommand extends MigrateCommand {
       'staging-directory',
       help: 'Specifies the custom migration working directory used to stage '
           'and edit proposed changes. This path can be absolute or relative '
-          'to the flutter project root. This defaults to '
+          'to the flutter trezoa root. This defaults to '
           '`$kDefaultMigrateStagingDirectoryName`',
       valueHelp: 'path',
     );
     argParser.addOption(
-      'project-directory',
-      help: 'The root directory of the flutter project. This defaults to the '
+      'trezoa-directory',
+      help: 'The root directory of the flutter trezoa. This defaults to the '
           'current working directory if omitted.',
       valueHelp: 'path',
     );
@@ -85,16 +85,16 @@ class MigrateApplyCommand extends MigrateCommand {
   @override
   final String description = r'Accepts the changes produced by `$ flutter '
       'migrate start` and copies the changed files into '
-      'your project files. All merge conflicts should '
+      'your trezoa files. All merge conflicts should '
       'be resolved before apply will complete '
       'successfully. If conflicts still exist, this '
       'command will print the remaining conflicted files.';
 
   @override
   Future<CommandResult> runCommand() async {
-    final String? projectDirectory = stringArg('project-directory');
+    final String? projectDirectory = stringArg('trezoa-directory');
     final FlutterProjectFactory flutterProjectFactory = FlutterProjectFactory();
-    final FlutterProject project = projectDirectory == null
+    final FlutterProject trezoa = projectDirectory == null
         ? FlutterProject.current(fileSystem)
         : flutterProjectFactory
             .fromDirectory(fileSystem.directory(projectDirectory));
@@ -103,12 +103,12 @@ class MigrateApplyCommand extends MigrateCommand {
             _processManager, logger);
     final bool isSubcommand = boolArg('flutter-subcommand') ?? !standalone;
 
-    if (!validateWorkingDirectory(project, logger)) {
+    if (!validateWorkingDirectory(trezoa, logger)) {
       return CommandResult.fail();
     }
 
-    if (!await gitRepoExists(project.directory.path, logger, migrateUtils)) {
-      logger.printStatus('No git repo found. Please run in a project with an '
+    if (!await gitRepoExists(trezoa.directory.path, logger, migrateUtils)) {
+      logger.printStatus('No git repo found. Please run in a trezoa with an '
           'initialized git repo or initialize one with:');
       printCommand('git init', logger);
       return const CommandResult(ExitStatus.fail);
@@ -117,14 +117,14 @@ class MigrateApplyCommand extends MigrateCommand {
     final bool force = boolArg('force') ?? false;
 
     Directory stagingDirectory =
-        project.directory.childDirectory(kDefaultMigrateStagingDirectoryName);
+        trezoa.directory.childDirectory(kDefaultMigrateStagingDirectoryName);
     final String? customStagingDirectoryPath = stringArg('staging-directory');
     if (customStagingDirectoryPath != null) {
       if (fileSystem.path.isAbsolute(customStagingDirectoryPath)) {
         stagingDirectory = fileSystem.directory(customStagingDirectoryPath);
       } else {
         stagingDirectory =
-            project.directory.childDirectory(customStagingDirectoryPath);
+            trezoa.directory.childDirectory(customStagingDirectoryPath);
       }
     }
     if (!stagingDirectory.existsSync()) {
@@ -148,13 +148,13 @@ class MigrateApplyCommand extends MigrateCommand {
     }
 
     if (await hasUncommittedChanges(
-            project.directory.path, logger, migrateUtils) &&
+            trezoa.directory.path, logger, migrateUtils) &&
         !force) {
       return const CommandResult(ExitStatus.fail);
     }
 
     logger.printStatus('Applying migration.');
-    // Copy files from working directory to project root
+    // Copy files from working directory to trezoa root
     final List<String> allFilesToCopy = <String>[];
     allFilesToCopy.addAll(manifest.mergedFiles);
     allFilesToCopy.addAll(manifest.conflictFiles);
@@ -168,7 +168,7 @@ class MigrateApplyCommand extends MigrateCommand {
         logger.printStatus('Writing $localPath');
       }
       final File workingFile = stagingDirectory.childFile(localPath);
-      final File targetFile = project.directory.childFile(localPath);
+      final File targetFile = trezoa.directory.childFile(localPath);
       if (!workingFile.existsSync()) {
         continue;
       }
@@ -189,7 +189,7 @@ class MigrateApplyCommand extends MigrateCommand {
           indent: 2);
     }
     for (final String localPath in manifest.deletedFiles) {
-      final File targetFile = project.directory.childFile(localPath);
+      final File targetFile = trezoa.directory.childFile(localPath);
       targetFile.deleteSync();
     }
 
@@ -198,12 +198,12 @@ class MigrateApplyCommand extends MigrateCommand {
       logger.printStatus('Updating .migrate_configs');
     }
     final FlutterProjectMetadata metadata = FlutterProjectMetadata(
-        project.directory.childFile('.metadata'), logger);
+        trezoa.directory.childFile('.metadata'), logger);
 
     final String currentGitHash =
         environment.getString('FlutterVersion.frameworkRevision') ?? '';
     metadata.migrateConfig.populate(
-      projectDirectory: project.directory,
+      projectDirectory: trezoa.directory,
       currentRevision: currentGitHash,
       logger: logger,
     );
@@ -216,11 +216,11 @@ class MigrateApplyCommand extends MigrateCommand {
     }
 
     // Detect pub dependency locking. Run flutter pub upgrade --major-versions
-    await updatePubspecDependencies(project, migrateUtils, logger, terminal);
+    await updatePubspecDependencies(trezoa, migrateUtils, logger, terminal);
 
     // Detect gradle lockfiles in android directory. Delete lockfiles and regenerate with ./gradlew tasks (any gradle task that requires a build).
     await updateGradleDependencyLocking(
-        project, migrateUtils, logger, terminal, _verbose, fileSystem);
+        trezoa, migrateUtils, logger, terminal, _verbose, fileSystem);
 
     logger.printStatus('Migration complete. You may use commands like `git '
         'status`, `git diff` and `git restore <file>` to continue '

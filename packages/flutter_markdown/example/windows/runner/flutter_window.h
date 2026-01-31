@@ -17,9 +17,9 @@
 class FlutterWindow : public Win32Window {
  public:
   // Creates a new FlutterWindow driven by the |run_loop|, hosting a
-  // Flutter view running |project|.
+  // Flutter view running |trezoa|.
   explicit FlutterWindow(RunLoop* run_loop,
-                         const flutter::DartProject& project);
+                         const flutter::DartProject& trezoa);
   virtual ~FlutterWindow();
 
  protected:
@@ -33,8 +33,8 @@ class FlutterWindow : public Win32Window {
   // The run loop driving events for this window.
   RunLoop* run_loop_;
 
-  // The project to run.
-  flutter::DartProject project_;
+  // The trezoa to run.
+  flutter::DartProject trezoa_;
 
   // The Flutter instance hosted by this window.
   std::unique_ptr<flutter::FlutterViewController> flutter_controller_;

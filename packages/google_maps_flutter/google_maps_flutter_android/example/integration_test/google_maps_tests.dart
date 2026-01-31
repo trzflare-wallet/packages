@@ -1497,7 +1497,7 @@ Marker _copyMarkerWithClusterManagerId(
   return Marker(
     markerId: marker.markerId,
     alpha: marker.alpha,
-    anchor: marker.anchor,
+    trezoaanchor: marker.trezoaanchor,
     consumeTapEvents: marker.consumeTapEvents,
     draggable: marker.draggable,
     flat: marker.flat,

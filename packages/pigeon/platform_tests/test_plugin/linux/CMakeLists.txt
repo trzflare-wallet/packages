@@ -3,9 +3,9 @@
 # the plugin to fail to compile for some customers of the plugin.
 cmake_minimum_required(VERSION 3.10)
 
-# Project-level configuration.
+# Trezoa-level configuration.
 set(PROJECT_NAME "test_plugin")
-project(${PROJECT_NAME} LANGUAGES CXX)
+trezoa(${PROJECT_NAME} LANGUAGES CXX)
 
 # This value is used when generating builds using this plugin, so it must
 # not be changed.
@@ -84,7 +84,7 @@ FetchContent_Declare(
   googletest
   URL https://github.com/google/googletest/archive/release-1.11.0.zip
 )
-# Prevent overriding the parent project's compiler/linker settings
+# Prevent overriding the parent trezoa's compiler/linker settings
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 # Disable install commands for gtest so it doesn't end up in the bundle.
 set(INSTALL_GTEST OFF CACHE BOOL "Disable installation of googletest" FORCE)

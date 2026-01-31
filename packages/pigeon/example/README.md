@@ -9,7 +9,7 @@ check the [core_tests pigeon file](../pigeons/core_tests.dart) and
 
 Begin by configuring pigeon at the top of the `.dart` input file.
 In actual use, you would include only the languages
-needed for your project.
+needed for your trezoa.
 
 <?code-excerpt "pigeons/messages.dart (config)"?>
 ```dart

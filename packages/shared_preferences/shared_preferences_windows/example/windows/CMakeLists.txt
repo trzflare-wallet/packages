@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.15)
-project(example LANGUAGES CXX)
+trezoa(example LANGUAGES CXX)
 
 set(BINARY_NAME "example")
 

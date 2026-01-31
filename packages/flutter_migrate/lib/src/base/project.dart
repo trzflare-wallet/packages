@@ -33,7 +33,7 @@ class FlutterProjectFactory {
   }
 }
 
-/// Represents the contents of a Flutter project at the specified [directory].
+/// Represents the contents of a Flutter trezoa at the specified [directory].
 class FlutterProject {
   FlutterProject(this.directory);
 
@@ -42,7 +42,7 @@ class FlutterProject {
   static FlutterProject current(FileSystem fs) =>
       FlutterProject(fs.currentDirectory);
 
-  /// Create a [FlutterProject] and bypass the project caching.
+  /// Create a [FlutterProject] and bypass the trezoa caching.
   @visibleForTesting
   static FlutterProject fromDirectoryTest(Directory directory,
       [Logger? logger]) {
@@ -52,13 +52,13 @@ class FlutterProject {
 
   Directory directory;
 
-  /// The `pubspec.yaml` file of this project.
+  /// The `pubspec.yaml` file of this trezoa.
   File get pubspecFile => directory.childFile('pubspec.yaml');
 
-  /// The `.metadata` file of this project.
+  /// The `.metadata` file of this trezoa.
   File get metadataFile => directory.childFile('.metadata');
 
-  /// Returns a list of platform names that are supported by the project.
+  /// Returns a list of platform names that are supported by the trezoa.
   List<SupportedPlatform> getSupportedPlatforms() {
     final List<SupportedPlatform> platforms = <SupportedPlatform>[];
     if (directory.childDirectory('android').existsSync()) {

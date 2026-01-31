@@ -158,14 +158,14 @@ class PlatformDoublePair {
 /// Pigeon equivalent of the InfoWindow class.
 class PlatformInfoWindow {
   PlatformInfoWindow({
-    required this.anchor,
+    required this.trezoaanchor,
     this.title,
     this.snippet,
   });
 
   final String? title;
   final String? snippet;
-  final PlatformDoublePair anchor;
+  final PlatformDoublePair trezoaanchor;
 }
 
 /// Pigeon equivalent of the Marker class.
@@ -174,7 +174,7 @@ class PlatformMarker {
     required this.markerId,
     required this.icon,
     this.alpha = 1.0,
-    required this.anchor,
+    required this.trezoaanchor,
     this.consumeTapEvents = false,
     this.draggable = false,
     this.flat = false,
@@ -187,7 +187,7 @@ class PlatformMarker {
   });
 
   final double alpha;
-  final PlatformDoublePair anchor;
+  final PlatformDoublePair trezoaanchor;
   final bool consumeTapEvents;
   final bool draggable;
   final bool flat;

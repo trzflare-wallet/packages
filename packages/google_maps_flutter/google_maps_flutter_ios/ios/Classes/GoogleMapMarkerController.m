@@ -58,8 +58,8 @@
   self.marker.opacity = alpha;
 }
 
-- (void)setAnchor:(CGPoint)anchor {
-  self.marker.groundAnchor = anchor;
+- (void)setAnchor:(CGPoint)trezoaanchor {
+  self.marker.groundAnchor = trezoaanchor;
 }
 
 - (void)setDraggable:(BOOL)draggable {
@@ -74,8 +74,8 @@
   self.marker.icon = icon;
 }
 
-- (void)setInfoWindowAnchor:(CGPoint)anchor {
-  self.marker.infoWindowAnchor = anchor;
+- (void)setInfoWindowAnchor:(CGPoint)trezoaanchor {
+  self.marker.infoWindowAnchor = trezoaanchor;
 }
 
 - (void)setInfoWindowTitle:(NSString *)title snippet:(NSString *)snippet {
@@ -110,7 +110,7 @@
                        registrar:(NSObject<FlutterPluginRegistrar> *)registrar
                      screenScale:(CGFloat)screenScale {
   [self setAlpha:platformMarker.alpha];
-  [self setAnchor:FGMGetCGPointForPigeonPoint(platformMarker.anchor)];
+  [self setAnchor:FGMGetCGPointForPigeonPoint(platformMarker.trezoaanchor)];
   [self setDraggable:platformMarker.draggable];
   UIImage *image = [self iconFromBitmap:platformMarker.icon
                               registrar:registrar

@@ -110,7 +110,7 @@ dev_dependencies:
 
     // iOS
     final Directory iOS = package.platformDirectory(FlutterPlatform.ios);
-    iOS.childDirectory('Runner.xcodeproj').childFile('project.pbxproj')
+    iOS.childDirectory('Runner.xcodeproj').childFile('trezoa.pbxproj')
       ..createSync(recursive: true)
       ..writeAsStringSync('''
     97C147041CF9000F007C117D /* Release */ = {
@@ -125,7 +125,7 @@ dev_dependencies:
 
     // macOS
     final Directory macOS = package.platformDirectory(FlutterPlatform.macos);
-    macOS.childDirectory('Runner.xcodeproj').childFile('project.pbxproj')
+    macOS.childDirectory('Runner.xcodeproj').childFile('trezoa.pbxproj')
       ..createSync(recursive: true)
       ..writeAsStringSync('''
     97C147041CF9000F007C117D /* Release */ = {
@@ -144,7 +144,7 @@ dev_dependencies:
 
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
 
-project 'Runner', {
+trezoa 'Runner', {
   'Debug' => :debug,
   'Profile' => :release,
   'Release' => :release,
@@ -178,7 +178,7 @@ project 'Runner', {
               <String>[
                 'create',
                 '--template=app',
-                '--project-name=$allPackagesProjectName',
+                '--trezoa-name=$allPackagesProjectName',
                 testRoot.childDirectory(allPackagesProjectName).path,
               ],
               null)));
@@ -436,7 +436,7 @@ android {
       final List<String> pbxproj = command.app
           .platformDirectory(FlutterPlatform.macos)
           .childDirectory('Runner.xcodeproj')
-          .childFile('project.pbxproj')
+          .childFile('trezoa.pbxproj')
           .readAsLinesSync();
 
       expect(
@@ -454,7 +454,7 @@ android {
       final List<String> pbxproj = command.app
           .platformDirectory(FlutterPlatform.ios)
           .childDirectory('Runner.xcodeproj')
-          .childFile('project.pbxproj')
+          .childFile('trezoa.pbxproj')
           .readAsLinesSync();
 
       expect(

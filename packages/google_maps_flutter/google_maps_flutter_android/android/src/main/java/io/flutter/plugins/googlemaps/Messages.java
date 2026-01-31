@@ -1611,17 +1611,17 @@ public class Messages {
       this.snippet = setterArg;
     }
 
-    private @NonNull PlatformDoublePair anchor;
+    private @NonNull PlatformDoublePair trezoaanchor;
 
     public @NonNull PlatformDoublePair getAnchor() {
-      return anchor;
+      return trezoaanchor;
     }
 
     public void setAnchor(@NonNull PlatformDoublePair setterArg) {
       if (setterArg == null) {
-        throw new IllegalStateException("Nonnull field \"anchor\" is null.");
+        throw new IllegalStateException("Nonnull field \"trezoaanchor\" is null.");
       }
-      this.anchor = setterArg;
+      this.trezoaanchor = setterArg;
     }
 
     /** Constructor is non-public to enforce null safety; use Builder. */
@@ -1638,12 +1638,12 @@ public class Messages {
       PlatformInfoWindow that = (PlatformInfoWindow) o;
       return Objects.equals(title, that.title)
           && Objects.equals(snippet, that.snippet)
-          && anchor.equals(that.anchor);
+          && trezoaanchor.equals(that.trezoaanchor);
     }
 
     @Override
     public int hashCode() {
-      return Objects.hash(title, snippet, anchor);
+      return Objects.hash(title, snippet, trezoaanchor);
     }
 
     public static final class Builder {
@@ -1664,11 +1664,11 @@ public class Messages {
         return this;
       }
 
-      private @Nullable PlatformDoublePair anchor;
+      private @Nullable PlatformDoublePair trezoaanchor;
 
       @CanIgnoreReturnValue
       public @NonNull Builder setAnchor(@NonNull PlatformDoublePair setterArg) {
-        this.anchor = setterArg;
+        this.trezoaanchor = setterArg;
         return this;
       }
 
@@ -1676,7 +1676,7 @@ public class Messages {
         PlatformInfoWindow pigeonReturn = new PlatformInfoWindow();
         pigeonReturn.setTitle(title);
         pigeonReturn.setSnippet(snippet);
-        pigeonReturn.setAnchor(anchor);
+        pigeonReturn.setAnchor(trezoaanchor);
         return pigeonReturn;
       }
     }
@@ -1686,7 +1686,7 @@ public class Messages {
       ArrayList<Object> toListResult = new ArrayList<>(3);
       toListResult.add(title);
       toListResult.add(snippet);
-      toListResult.add(anchor);
+      toListResult.add(trezoaanchor);
       return toListResult;
     }
 
@@ -1696,8 +1696,8 @@ public class Messages {
       pigeonResult.setTitle((String) title);
       Object snippet = pigeonVar_list.get(1);
       pigeonResult.setSnippet((String) snippet);
-      Object anchor = pigeonVar_list.get(2);
-      pigeonResult.setAnchor((PlatformDoublePair) anchor);
+      Object trezoaanchor = pigeonVar_list.get(2);
+      pigeonResult.setAnchor((PlatformDoublePair) trezoaanchor);
       return pigeonResult;
     }
   }
@@ -1721,17 +1721,17 @@ public class Messages {
       this.alpha = setterArg;
     }
 
-    private @NonNull PlatformDoublePair anchor;
+    private @NonNull PlatformDoublePair trezoaanchor;
 
     public @NonNull PlatformDoublePair getAnchor() {
-      return anchor;
+      return trezoaanchor;
     }
 
     public void setAnchor(@NonNull PlatformDoublePair setterArg) {
       if (setterArg == null) {
-        throw new IllegalStateException("Nonnull field \"anchor\" is null.");
+        throw new IllegalStateException("Nonnull field \"trezoaanchor\" is null.");
       }
-      this.anchor = setterArg;
+      this.trezoaanchor = setterArg;
     }
 
     private @NonNull Boolean consumeTapEvents;
@@ -1887,7 +1887,7 @@ public class Messages {
       }
       PlatformMarker that = (PlatformMarker) o;
       return alpha.equals(that.alpha)
-          && anchor.equals(that.anchor)
+          && trezoaanchor.equals(that.trezoaanchor)
           && consumeTapEvents.equals(that.consumeTapEvents)
           && draggable.equals(that.draggable)
           && flat.equals(that.flat)
@@ -1905,7 +1905,7 @@ public class Messages {
     public int hashCode() {
       return Objects.hash(
           alpha,
-          anchor,
+          trezoaanchor,
           consumeTapEvents,
           draggable,
           flat,
@@ -1929,11 +1929,11 @@ public class Messages {
         return this;
       }
 
-      private @Nullable PlatformDoublePair anchor;
+      private @Nullable PlatformDoublePair trezoaanchor;
 
       @CanIgnoreReturnValue
       public @NonNull Builder setAnchor(@NonNull PlatformDoublePair setterArg) {
-        this.anchor = setterArg;
+        this.trezoaanchor = setterArg;
         return this;
       }
 
@@ -2028,7 +2028,7 @@ public class Messages {
       public @NonNull PlatformMarker build() {
         PlatformMarker pigeonReturn = new PlatformMarker();
         pigeonReturn.setAlpha(alpha);
-        pigeonReturn.setAnchor(anchor);
+        pigeonReturn.setAnchor(trezoaanchor);
         pigeonReturn.setConsumeTapEvents(consumeTapEvents);
         pigeonReturn.setDraggable(draggable);
         pigeonReturn.setFlat(flat);
@@ -2048,7 +2048,7 @@ public class Messages {
     ArrayList<Object> toList() {
       ArrayList<Object> toListResult = new ArrayList<>(13);
       toListResult.add(alpha);
-      toListResult.add(anchor);
+      toListResult.add(trezoaanchor);
       toListResult.add(consumeTapEvents);
       toListResult.add(draggable);
       toListResult.add(flat);
@@ -2067,8 +2067,8 @@ public class Messages {
       PlatformMarker pigeonResult = new PlatformMarker();
       Object alpha = pigeonVar_list.get(0);
       pigeonResult.setAlpha((Double) alpha);
-      Object anchor = pigeonVar_list.get(1);
-      pigeonResult.setAnchor((PlatformDoublePair) anchor);
+      Object trezoaanchor = pigeonVar_list.get(1);
+      pigeonResult.setAnchor((PlatformDoublePair) trezoaanchor);
       Object consumeTapEvents = pigeonVar_list.get(2);
       pigeonResult.setConsumeTapEvents((Boolean) consumeTapEvents);
       Object draggable = pigeonVar_list.get(3);

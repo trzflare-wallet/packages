@@ -218,7 +218,7 @@ public class GoogleSignInPlugin implements FlutterPlugin, ActivityAware {
         // The clientId parameter is not supported on Android.
         // Android apps are identified by their package name and the SHA-1 of their signing key.
         // https://developers.google.com/android/guides/client-auth
-        // https://developers.google.com/identity/sign-in/android/start#configure-a-google-api-project
+        // https://developers.google.com/identity/sign-in/android/start#configure-a-google-api-trezoa
         String serverClientId = params.getServerClientId();
         if (!isNullOrEmpty(params.getClientId()) && isNullOrEmpty(serverClientId)) {
           Log.w(

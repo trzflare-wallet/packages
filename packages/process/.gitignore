@@ -11,7 +11,7 @@ packages
 pubspec.lock
 
 # IDE
-.project
+.trezoa
 .settings
 .idea
 .c9

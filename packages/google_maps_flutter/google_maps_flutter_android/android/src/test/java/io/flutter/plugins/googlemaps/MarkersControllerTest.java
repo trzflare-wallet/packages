@@ -68,10 +68,10 @@ public class MarkersControllerTest {
                     .setBitmapScaling(Messages.PlatformMapBitmapScaling.NONE)
                     .build())
             .build();
-    Messages.PlatformDoublePair anchor =
+    Messages.PlatformDoublePair trezoaanchor =
         new Messages.PlatformDoublePair.Builder().setX(0.5).setY(0.0).build();
     Messages.PlatformInfoWindow infoWindow =
-        new Messages.PlatformInfoWindow.Builder().setAnchor(anchor).build();
+        new Messages.PlatformInfoWindow.Builder().setAnchor(trezoaanchor).build();
     return new Messages.PlatformMarker.Builder()
         .setPosition(
             new Messages.PlatformLatLng.Builder().setLatitude(0.0).setLongitude(0.0).build())

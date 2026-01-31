@@ -54,6 +54,6 @@ GeneratedPluginRegistrant.*
 gradlew
 gradlew.bat
 
-.project
+.trezoa
 .classpath
 .settings

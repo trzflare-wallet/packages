@@ -58,9 +58,9 @@
       [FGMPlatformBitmap makeWithBitmap:[FGMPlatformBitmapDefaultMarker makeWithHue:0]];
   FGMPlatformInfoWindow *infoWindow = [FGMPlatformInfoWindow makeWithTitle:@"Info"
                                                                    snippet:NULL
-                                                                    anchor:zeroPoint];
+                                                                    trezoaanchor:zeroPoint];
   FGMPlatformMarker *marker1 = [FGMPlatformMarker makeWithAlpha:1
-                                                         anchor:zeroPoint
+                                                         trezoaanchor:zeroPoint
                                                consumeTapEvents:NO
                                                       draggable:NO
                                                            flat:NO
@@ -73,7 +73,7 @@
                                                        markerId:markerId1
                                                clusterManagerId:clusterManagerId];
   FGMPlatformMarker *marker2 = [FGMPlatformMarker makeWithAlpha:1
-                                                         anchor:zeroPoint
+                                                         trezoaanchor:zeroPoint
                                                consumeTapEvents:NO
                                                       draggable:NO
                                                            flat:NO

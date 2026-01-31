@@ -14,7 +14,7 @@ void main() {
       const Marker marker = Marker(markerId: MarkerId('ABC123'));
 
       expect(marker.alpha, equals(1.0));
-      expect(marker.anchor, equals(const Offset(0.5, 1.0)));
+      expect(marker.trezoaanchor, equals(const Offset(0.5, 1.0)));
       expect(marker.consumeTapEvents, equals(false));
       expect(marker.draggable, equals(false));
       expect(marker.flat, equals(false));
@@ -47,7 +47,7 @@ void main() {
       final Marker marker = Marker(
         markerId: const MarkerId('ABC123'),
         alpha: 0.12345,
-        anchor: const Offset(100, 100),
+        trezoaanchor: const Offset(100, 100),
         consumeTapEvents: true,
         draggable: true,
         flat: true,
@@ -55,7 +55,7 @@ void main() {
         infoWindow: const InfoWindow(
           title: 'Test title',
           snippet: 'Test snippet',
-          anchor: Offset(100, 200),
+          trezoaanchor: Offset(100, 200),
         ),
         position: const LatLng(50, 50),
         rotation: 100,
@@ -72,7 +72,7 @@ void main() {
       expect(json, <String, Object>{
         'markerId': 'ABC123',
         'alpha': 0.12345,
-        'anchor': <double>[100, 100],
+        'trezoaanchor': <double>[100, 100],
         'consumeTapEvents': true,
         'draggable': true,
         'flat': true,
@@ -80,7 +80,7 @@ void main() {
         'infoWindow': <String, Object>{
           'title': 'Test title',
           'snippet': 'Test snippet',
-          'anchor': <Object>[100.0, 200.0],
+          'trezoaanchor': <Object>[100.0, 200.0],
         },
         'position': <double>[50, 50],
         'rotation': 100.0,
@@ -145,7 +145,7 @@ void main() {
 
       expect(copy.markerId, equals(markerId));
       expect(copy.alpha, equals(testAlphaParam));
-      expect(copy.anchor, equals(testAnchorParam));
+      expect(copy.trezoaanchor, equals(testAnchorParam));
       expect(copy.consumeTapEvents, equals(testConsumeTapEventsParam));
       expect(copy.draggable, equals(testDraggableParam));
       expect(copy.flat, equals(testFlatParam));

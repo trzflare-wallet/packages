@@ -429,7 +429,7 @@ _Retracted due to incorrect types in new APIs._
 
 ## 5.1.4
 
-* Update and migrate iOS example project.
+* Update and migrate iOS example trezoa.
 
 ## 5.1.3
 
@@ -560,7 +560,7 @@ _Retracted due to incorrect types in new APIs._
 
 ## 2.0.1
 
-* Simplified and upgraded Android project template to Android SDK 27.
+* Simplified and upgraded Android trezoa template to Android SDK 27.
 * Updated package description.
 
 ## 2.0.0

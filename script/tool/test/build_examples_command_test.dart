@@ -843,7 +843,7 @@ void main() {
       test('builds when requested platform is supported by example', () async {
         final RepositoryPackage package = createFakePackage(
             'package', packagesDir, isFlutter: true, extraFiles: <String>[
-          'example/ios/Runner.xcodeproj/project.pbxproj'
+          'example/ios/Runner.xcodeproj/trezoa.pbxproj'
         ]);
 
         final List<String> output = await runCapturingPrint(

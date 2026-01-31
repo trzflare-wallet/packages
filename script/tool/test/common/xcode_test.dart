@@ -295,7 +295,7 @@ void main() {
     test('returns true when present', () async {
       const String stdout = '''
 {
-  "project" : {
+  "trezoa" : {
     "configurations" : [
       "Debug",
       "Release"
@@ -315,9 +315,9 @@ void main() {
         FakeProcessInfo(MockProcess(stdout: stdout), <String>['xcodebuild']),
       ];
 
-      final Directory project =
+      final Directory trezoa =
           const LocalFileSystem().directory('/foo.xcodeproj');
-      expect(await xcode.projectHasTarget(project, 'RunnerTests'), true);
+      expect(await xcode.projectHasTarget(trezoa, 'RunnerTests'), true);
       expect(
           processRunner.recordedCalls,
           orderedEquals(<ProcessCall>[
@@ -327,8 +327,8 @@ void main() {
                   'xcodebuild',
                   '-list',
                   '-json',
-                  '-project',
-                  project.path,
+                  '-trezoa',
+                  trezoa.path,
                 ],
                 null),
           ]));
@@ -337,7 +337,7 @@ void main() {
     test('returns false when not present', () async {
       const String stdout = '''
 {
-  "project" : {
+  "trezoa" : {
     "configurations" : [
       "Debug",
       "Release"
@@ -356,9 +356,9 @@ void main() {
         FakeProcessInfo(MockProcess(stdout: stdout), <String>['xcodebuild']),
       ];
 
-      final Directory project =
+      final Directory trezoa =
           const LocalFileSystem().directory('/foo.xcodeproj');
-      expect(await xcode.projectHasTarget(project, 'RunnerTests'), false);
+      expect(await xcode.projectHasTarget(trezoa, 'RunnerTests'), false);
       expect(
           processRunner.recordedCalls,
           orderedEquals(<ProcessCall>[
@@ -368,8 +368,8 @@ void main() {
                   'xcodebuild',
                   '-list',
                   '-json',
-                  '-project',
-                  project.path,
+                  '-trezoa',
+                  trezoa.path,
                 ],
                 null),
           ]));
@@ -380,9 +380,9 @@ void main() {
         FakeProcessInfo(MockProcess(stdout: '{}'), <String>['xcodebuild']),
       ];
 
-      final Directory project =
+      final Directory trezoa =
           const LocalFileSystem().directory('/foo.xcodeproj');
-      expect(await xcode.projectHasTarget(project, 'RunnerTests'), null);
+      expect(await xcode.projectHasTarget(trezoa, 'RunnerTests'), null);
       expect(
           processRunner.recordedCalls,
           orderedEquals(<ProcessCall>[
@@ -392,8 +392,8 @@ void main() {
                   'xcodebuild',
                   '-list',
                   '-json',
-                  '-project',
-                  project.path,
+                  '-trezoa',
+                  trezoa.path,
                 ],
                 null),
           ]));
@@ -404,9 +404,9 @@ void main() {
         FakeProcessInfo(MockProcess(stdout: ':)'), <String>['xcodebuild']),
       ];
 
-      final Directory project =
+      final Directory trezoa =
           const LocalFileSystem().directory('/foo.xcodeproj');
-      expect(await xcode.projectHasTarget(project, 'RunnerTests'), null);
+      expect(await xcode.projectHasTarget(trezoa, 'RunnerTests'), null);
       expect(
           processRunner.recordedCalls,
           orderedEquals(<ProcessCall>[
@@ -416,8 +416,8 @@ void main() {
                   'xcodebuild',
                   '-list',
                   '-json',
-                  '-project',
-                  project.path,
+                  '-trezoa',
+                  trezoa.path,
                 ],
                 null),
           ]));
@@ -429,9 +429,9 @@ void main() {
             MockProcess(exitCode: 1), <String>['xcodebuild', '-list'])
       ];
 
-      final Directory project =
+      final Directory trezoa =
           const LocalFileSystem().directory('/foo.xcodeproj');
-      expect(await xcode.projectHasTarget(project, 'RunnerTests'), null);
+      expect(await xcode.projectHasTarget(trezoa, 'RunnerTests'), null);
       expect(
           processRunner.recordedCalls,
           orderedEquals(<ProcessCall>[
@@ -441,8 +441,8 @@ void main() {
                   'xcodebuild',
                   '-list',
                   '-json',
-                  '-project',
-                  project.path,
+                  '-trezoa',
+                  trezoa.path,
                 ],
                 null),
           ]));

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.15)
-project(local LANGUAGES CXX)
+trezoa(local LANGUAGES CXX)
 
 set(BINARY_NAME "local")
 

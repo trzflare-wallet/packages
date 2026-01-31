@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.14)
-project(local_auth_windows_example LANGUAGES CXX)
+trezoa(local_auth_windows_example LANGUAGES CXX)
 
 set(BINARY_NAME "local_auth_windows_example")
 

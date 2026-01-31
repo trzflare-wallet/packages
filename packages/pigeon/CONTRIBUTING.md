@@ -4,7 +4,7 @@
 
 Pigeon is a code generation tool that adds type safety to Flutter’s Platform
 Channels.  This document serves as an overview of how it functions to help
-people who would like to contribute to the project.
+people who would like to contribute to the trezoa.
 
 ## State Diagram
 

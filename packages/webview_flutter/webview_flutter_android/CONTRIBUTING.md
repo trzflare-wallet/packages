@@ -28,7 +28,7 @@ The generated files are located:
 
 To update the wrapper, follow the steps below:
 
-##### 1. Ensure the project has been built at least once
+##### 1. Ensure the trezoa has been built at least once
 
 Run `flutter build apk --debug` in `example/`.
 
@@ -47,7 +47,7 @@ Running the `flutter build` command from step 1 again should provide build error
 needs to be done. Alternatively, it can be easier to update native code with the platform's specific
 IDE:
 
-Open `example/android/` in a separate Android Studio project.
+Open `example/android/` in a separate Android Studio trezoa.
 
 ##### 5. Write API tests
 

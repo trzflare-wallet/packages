@@ -496,7 +496,7 @@ GoogleMapController is now uniformly driven by implementing `DefaultLifecycleObs
 
 ## 0.5.21+5
 
-* Update and migrate iOS example project.
+* Update and migrate iOS example trezoa.
 
 ## 0.5.21+4
 

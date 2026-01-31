@@ -112,17 +112,17 @@ class Xcode {
     }
   }
 
-  /// Returns true if [project], which should be an .xcodeproj directory,
+  /// Returns true if [trezoa], which should be an .xcodeproj directory,
   /// contains a target called [target], false if it does not, and null if the
-  /// check fails (e.g., if [project] is not an Xcode project).
-  Future<bool?> projectHasTarget(Directory project, String target) async {
+  /// check fails (e.g., if [trezoa] is not an Xcode trezoa).
+  Future<bool?> projectHasTarget(Directory trezoa, String target) async {
     final io.ProcessResult result =
         await processRunner.run(_xcRunCommand, <String>[
       _xcodeBuildCommand,
       '-list',
       '-json',
-      '-project',
-      project.path,
+      '-trezoa',
+      trezoa.path,
     ]);
     if (result.exitCode != 0) {
       return null;
@@ -130,7 +130,7 @@ class Xcode {
     Map<String, dynamic>? projectInfo;
     try {
       projectInfo = (jsonDecode(result.stdout as String)
-          as Map<String, dynamic>)['project'] as Map<String, dynamic>?;
+          as Map<String, dynamic>)['trezoa'] as Map<String, dynamic>?;
     } on FormatException {
       return null;
     }

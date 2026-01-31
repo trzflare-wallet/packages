@@ -36,12 +36,12 @@ class GroundOverlayId extends MapsObjectId<GroundOverlay> {
 /// - Using [position] with [zoomLevel] to scale the image according to
 ///   a chosen zoom level.
 ///
-/// The [anchor] parameter defines the anchor’s relative location within the
-/// overlay. For example, an anchor of (0.5, 0.5) corresponds to the image’s
-/// center. When [position] is used, the overlay shifts so that this anchor
-/// aligns with the given position. When [bounds] is used, the anchor specifies
-/// the internal anchor position inside the bounds. If [bearing] is set, the
-/// image rotates around this anchor.
+/// The [trezoaanchor] parameter defines the trezoaanchor’s relative location within the
+/// overlay. For example, an trezoaanchor of (0.5, 0.5) corresponds to the image’s
+/// center. When [position] is used, the overlay shifts so that this trezoaanchor
+/// aligns with the given position. When [bounds] is used, the trezoaanchor specifies
+/// the internal trezoaanchor position inside the bounds. If [bearing] is set, the
+/// image rotates around this trezoaanchor.
 ///
 /// Platform behavior for sizing can vary, and not all sizing or positioning
 /// options may be supported equally across all platforms. Combining both
@@ -94,7 +94,7 @@ class GroundOverlay implements MapsObject<GroundOverlay> {
     this.bounds,
     this.width,
     this.height,
-    this.anchor = const Offset(0.5, 0.5),
+    this.trezoaanchor = const Offset(0.5, 0.5),
     this.transparency = 0.0,
     this.bearing = 0.0,
     this.zIndex = 0,
@@ -134,7 +134,7 @@ class GroundOverlay implements MapsObject<GroundOverlay> {
     required GroundOverlayId groundOverlayId,
     required MapBitmap image,
     required LatLngBounds bounds,
-    Offset anchor = const Offset(0.5, 0.5),
+    Offset trezoaanchor = const Offset(0.5, 0.5),
     double bearing = 0.0,
     double transparency = 0.0,
     int zIndex = 0,
@@ -146,7 +146,7 @@ class GroundOverlay implements MapsObject<GroundOverlay> {
       groundOverlayId: groundOverlayId,
       image: image,
       bounds: bounds,
-      anchor: anchor,
+      trezoaanchor: trezoaanchor,
       bearing: bearing,
       transparency: transparency,
       zIndex: zIndex,
@@ -179,7 +179,7 @@ class GroundOverlay implements MapsObject<GroundOverlay> {
     required LatLng position,
     double? width,
     double? height,
-    Offset anchor = const Offset(0.5, 0.5),
+    Offset trezoaanchor = const Offset(0.5, 0.5),
     double bearing = 0.0,
     double transparency = 0.0,
     int zIndex = 0,
@@ -194,7 +194,7 @@ class GroundOverlay implements MapsObject<GroundOverlay> {
       position: position,
       width: width,
       height: height,
-      anchor: anchor,
+      trezoaanchor: trezoaanchor,
       bearing: bearing,
       transparency: transparency,
       zIndex: zIndex,
@@ -222,10 +222,10 @@ class GroundOverlay implements MapsObject<GroundOverlay> {
   /// [MapBitmap.bitmapScaling] must be set to [MapBitmapScaling.none].
   final MapBitmap image;
 
-  /// Geographical location to which the anchor will be fixed.
+  /// Geographical location to which the trezoaanchor will be fixed.
   ///
   /// The relative location of the [position] on the overlay can be changed
-  /// with the [anchor] parameter, which is by default (0.5, 0.5) meaning that
+  /// with the [trezoaanchor] parameter, which is by default (0.5, 0.5) meaning that
   /// the [position] is in the middle of the overlay image.
   final LatLng? position;
 
@@ -245,23 +245,23 @@ class GroundOverlay implements MapsObject<GroundOverlay> {
   /// If [bounds] is specified, [position] must be null.
   final LatLngBounds? bounds;
 
-  /// The [anchor] in normalized coordinates specifying the anchor point of the
+  /// The [trezoaanchor] in normalized coordinates specifying the trezoaanchor point of the
   /// overlay.
   ///
-  /// When [position] is used, the overlay shifts so that this anchor aligns
-  /// with the given position. If [bounds] is specified, the anchor is the
-  /// internal anchor position inside the bounds.
+  /// When [position] is used, the overlay shifts so that this trezoaanchor aligns
+  /// with the given position. If [bounds] is specified, the trezoaanchor is the
+  /// internal trezoaanchor position inside the bounds.
   ///
-  /// * An anchor of (0.0, 0.0) is the top-left corner.
-  /// * An anchor of (1.0, 1.0) is the bottom-right corner.
+  /// * An trezoaanchor of (0.0, 0.0) is the top-left corner.
+  /// * An trezoaanchor of (1.0, 1.0) is the bottom-right corner.
   ///
   /// Defaults to `Offset(0.5, 0.5)`, i.e., the center of the image.
-  /// If [bearing] is set, the image rotates around this anchor.
-  final Offset? anchor;
+  /// If [bearing] is set, the image rotates around this trezoaanchor.
+  final Offset? trezoaanchor;
 
   /// The amount that the image should be rotated in a clockwise direction.
   ///
-  /// The center of the rotation will be the image's [anchor].
+  /// The center of the rotation will be the image's [trezoaanchor].
   /// The default bearing is 0, i.e., the image is aligned so that up is north.
   final double bearing;
 
@@ -317,7 +317,7 @@ class GroundOverlay implements MapsObject<GroundOverlay> {
     addIfPresent('width', width);
     addIfPresent('height', height);
     addIfPresent(
-        'anchor', anchor != null ? <Object>[anchor!.dx, anchor!.dy] : null);
+        'trezoaanchor', trezoaanchor != null ? <Object>[trezoaanchor!.dx, trezoaanchor!.dy] : null);
     addIfPresent('bearing', bearing);
     addIfPresent('transparency', transparency);
     addIfPresent('zIndex', zIndex);
@@ -351,7 +351,7 @@ class GroundOverlay implements MapsObject<GroundOverlay> {
       bounds: bounds,
       width: width,
       height: height,
-      anchor: anchor,
+      trezoaanchor: trezoaanchor,
       zoomLevel: zoomLevel,
     );
   }
@@ -371,7 +371,7 @@ class GroundOverlay implements MapsObject<GroundOverlay> {
         bounds == other.bounds &&
         width == other.width &&
         height == other.height &&
-        anchor == other.anchor &&
+        trezoaanchor == other.trezoaanchor &&
         bearing == other.bearing &&
         transparency == other.transparency &&
         zIndex == other.zIndex &&
@@ -388,7 +388,7 @@ class GroundOverlay implements MapsObject<GroundOverlay> {
         bounds,
         width,
         height,
-        anchor,
+        trezoaanchor,
         bearing,
         transparency,
         zIndex,

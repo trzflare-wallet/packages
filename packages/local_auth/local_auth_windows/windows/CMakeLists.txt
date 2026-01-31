@@ -3,7 +3,7 @@ set(PROJECT_NAME "local_auth_windows")
 cmake_policy(VERSION 3.15...3.24)
 set(WIL_VERSION "1.0.220201.1")
 set(CPPWINRT_VERSION "2.0.220418.1")
-project(${PROJECT_NAME} LANGUAGES CXX)
+trezoa(${PROJECT_NAME} LANGUAGES CXX)
 include(FetchContent)
 
 set(PLUGIN_NAME "${PROJECT_NAME}_plugin")
@@ -89,7 +89,7 @@ FetchContent_Declare(
   googletest
   URL https://github.com/google/googletest/archive/release-1.11.0.zip
 )
-# Prevent overriding the parent project's compiler/linker settings
+# Prevent overriding the parent trezoa's compiler/linker settings
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 # Disable install commands for gtest so it doesn't end up in the bundle.
 set(INSTALL_GTEST OFF CACHE BOOL "Disable installation of googletest" FORCE)

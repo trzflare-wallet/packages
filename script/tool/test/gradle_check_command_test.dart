@@ -127,7 +127,7 @@ dependencies {
 
     final String warningConfig = '''
 gradle.projectsEvaluated {
-    project(":$pluginName") {
+    trezoa(":$pluginName") {
         tasks.withType(JavaCompile) {
             options.compilerArgs << "-Xlint:all" << "-Werror"
         }
@@ -157,10 +157,10 @@ allprojects {
 
 rootProject.buildDir = '../build'
 subprojects {
-    project.buildDir = "\${rootProject.buildDir}/\${project.name}"
+    trezoa.buildDir = "\${rootProject.buildDir}/\${trezoa.name}"
 }
 subprojects {
-    project.evaluationDependsOn(':app')
+    trezoa.evaluationDependsOn(':app')
 }
 
 task clean(type: Delete) {

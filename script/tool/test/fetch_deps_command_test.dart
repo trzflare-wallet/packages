@@ -309,7 +309,7 @@ void main() {
             output,
             containsAllInOrder(
               <Matcher>[
-                contains('Unable to configure Gradle project'),
+                contains('Unable to configure Gradle trezoa'),
               ],
             ));
       });

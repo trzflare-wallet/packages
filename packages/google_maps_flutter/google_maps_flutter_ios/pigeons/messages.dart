@@ -141,14 +141,14 @@ class PlatformHeatmap {
 /// Pigeon equivalent of the InfoWindow class.
 class PlatformInfoWindow {
   PlatformInfoWindow({
-    required this.anchor,
+    required this.trezoaanchor,
     this.title,
     this.snippet,
   });
 
   final String? title;
   final String? snippet;
-  final PlatformPoint anchor;
+  final PlatformPoint trezoaanchor;
 }
 
 /// Pigeon equivalent of Cluster.
@@ -179,7 +179,7 @@ class PlatformMarker {
     required this.markerId,
     required this.icon,
     this.alpha = 1.0,
-    required this.anchor,
+    required this.trezoaanchor,
     this.consumeTapEvents = false,
     this.draggable = false,
     this.flat = false,
@@ -192,7 +192,7 @@ class PlatformMarker {
   });
 
   final double alpha;
-  final PlatformPoint anchor;
+  final PlatformPoint trezoaanchor;
   final bool consumeTapEvents;
   final bool draggable;
   final bool flat;

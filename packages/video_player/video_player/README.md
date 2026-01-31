@@ -18,14 +18,14 @@ A Flutter plugin for iOS, Android and Web for playing back video on a Widget sur
 
 If you need to access videos using `http` (rather than `https`) URLs, you will need to add
 the appropriate `NSAppTransportSecurity` permissions to your app's _Info.plist_ file, located
-in `<project root>/ios/Runner/Info.plist`. See
+in `<trezoa root>/ios/Runner/Info.plist`. See
 [Apple's documentation](https://developer.apple.com/documentation/bundleresources/information_property_list/nsapptransportsecurity)
 to determine the right combination of entries for your use case and supported iOS versions.
 
 ### Android
 
 If you are using network-based videos, ensure that the following permission is present in your
-Android Manifest file, located in `<project root>/android/app/src/main/AndroidManifest.xml`:
+Android Manifest file, located in `<trezoa root>/android/app/src/main/AndroidManifest.xml`:
 
 ```xml
 <uses-permission android:name="android.permission.INTERNET"/>

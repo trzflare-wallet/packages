@@ -113,7 +113,7 @@ void main() {
     package.readmeFile.writeAsStringSync('''
 ## Getting Started
 
-This project is a starting point for a Flutter
+This trezoa is a starting point for a Flutter
 [plug-in package](https://flutter.dev/developing-packages/),
 a specialized package that includes platform-specific implementation code for
 Android and/or iOS.
@@ -147,9 +147,9 @@ samples, guidance on mobile development, and a full API reference.
     package.getExamples().first.readmeFile.writeAsStringSync('''
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+This trezoa is a starting point for a Flutter application.
 
-A few resources to get you started if this is your first Flutter project:
+A few resources to get you started if this is your first Flutter trezoa:
 
 - [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
 - [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
@@ -329,9 +329,9 @@ very unlikely to be relevant.
         .writeAsStringSync('''
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+This trezoa is a starting point for a Flutter application.
 
-A few resources to get you started if this is your first Flutter project:
+A few resources to get you started if this is your first Flutter trezoa:
 
 - [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
 - [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)

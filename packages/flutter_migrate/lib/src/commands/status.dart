@@ -7,13 +7,13 @@ import 'package:process/process.dart';
 import '../base/command.dart';
 import '../base/file_system.dart';
 import '../base/logger.dart';
-import '../base/project.dart';
+import '../base/trezoa.dart';
 import '../base/terminal.dart';
 
 import '../manifest.dart';
 import '../utils.dart';
 
-/// Flutter migrate subcommand to check the migration status of the project.
+/// Flutter migrate subcommand to check the migration status of the trezoa.
 class MigrateStatusCommand extends MigrateCommand {
   MigrateStatusCommand({
     bool verbose = false,
@@ -31,13 +31,13 @@ class MigrateStatusCommand extends MigrateCommand {
       'staging-directory',
       help: 'Specifies the custom migration working directory used to stage '
           'and edit proposed changes. This path can be absolute or relative '
-          'to the flutter project root. This defaults to '
+          'to the flutter trezoa root. This defaults to '
           '`$kDefaultMigrateStagingDirectoryName`',
       valueHelp: 'path',
     );
     argParser.addOption(
-      'project-directory',
-      help: 'The root directory of the flutter project. This defaults to the '
+      'trezoa-directory',
+      help: 'The root directory of the flutter trezoa. This defaults to the '
           'current working directory if omitted.',
       valueHelp: 'path',
     );
@@ -83,27 +83,27 @@ class MigrateStatusCommand extends MigrateCommand {
 
   @override
   Future<CommandResult> runCommand() async {
-    final String? projectDirectory = stringArg('project-directory');
+    final String? projectDirectory = stringArg('trezoa-directory');
     final FlutterProjectFactory flutterProjectFactory = FlutterProjectFactory();
-    final FlutterProject project = projectDirectory == null
+    final FlutterProject trezoa = projectDirectory == null
         ? FlutterProject.current(fileSystem)
         : flutterProjectFactory
             .fromDirectory(fileSystem.directory(projectDirectory));
     final bool isSubcommand = boolArg('flutter-subcommand') ?? !standalone;
 
-    if (!validateWorkingDirectory(project, logger)) {
+    if (!validateWorkingDirectory(trezoa, logger)) {
       return CommandResult.fail();
     }
 
     Directory stagingDirectory =
-        project.directory.childDirectory(kDefaultMigrateStagingDirectoryName);
+        trezoa.directory.childDirectory(kDefaultMigrateStagingDirectoryName);
     final String? customStagingDirectoryPath = stringArg('staging-directory');
     if (customStagingDirectoryPath != null) {
       if (fileSystem.path.isAbsolute(customStagingDirectoryPath)) {
         stagingDirectory = fileSystem.directory(customStagingDirectoryPath);
       } else {
         stagingDirectory =
-            project.directory.childDirectory(customStagingDirectoryPath);
+            trezoa.directory.childDirectory(customStagingDirectoryPath);
       }
     }
     if (!stagingDirectory.existsSync()) {
@@ -145,7 +145,7 @@ class MigrateStatusCommand extends MigrateCommand {
       files.addAll(manifest.remainingConflictFiles(stagingDirectory));
       for (final String localPath in files) {
         final DiffResult result = await migrateUtils.diffFiles(
-            project.directory.childFile(localPath),
+            trezoa.directory.childFile(localPath),
             stagingDirectory.childFile(localPath));
         if (result.diff != '' && result.diff != null) {
           // Print with different colors for better visibility.

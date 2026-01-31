@@ -269,7 +269,7 @@
 
 ## 1.4.2
 
-* Update and migrate iOS example project by removing flutter_assets, change
+* Update and migrate iOS example trezoa by removing flutter_assets, change
   "English" to "en", remove extraneous xcconfigs, update to Xcode 11 build
   settings, remove ARCHS, and build pods as libraries instead of frameworks.
 
@@ -357,7 +357,7 @@
 
 ## 0.3.1
 
-* Simplified and upgraded Android project template to Android SDK 27.
+* Simplified and upgraded Android trezoa template to Android SDK 27.
 * Updated package description.
 
 ## 0.3.0

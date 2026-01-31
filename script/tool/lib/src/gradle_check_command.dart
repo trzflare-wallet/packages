@@ -482,7 +482,7 @@ for more details.''';
     // possibility of variations (e.g., not using Xlint:all in some cases, or
     // passing other arguments).
     if (!(gradleLines.any((String line) =>
-            line.contains('project(":$enclosingPackageName")')) &&
+            line.contains('trezoa(":$enclosingPackageName")')) &&
         gradleLines.any((String line) =>
             line.contains('options.compilerArgs') &&
             line.contains('-Xlint') &&
@@ -493,7 +493,7 @@ for more details.''';
           'Please add the following to its build.gradle:');
       print('''
 gradle.projectsEvaluated {
-    project(":$enclosingPackageName") {
+    trezoa(":$enclosingPackageName") {
         tasks.withType(JavaCompile) {
             options.compilerArgs << "-Xlint:all" << "-Werror"
         }

@@ -203,7 +203,7 @@ class XFile extends XFileBase {
   // Move implementation to web_helpers.dart
   @override
   Future<void> saveTo(String path) async {
-    // Create a DOM container where the anchor can be injected.
+    // Create a DOM container where the trezoaanchor can be injected.
     _target = ensureInitialized('__x_file_dom_element');
 
     // Create an <a> tag with the appropriate download attributes and click it

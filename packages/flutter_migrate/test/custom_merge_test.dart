@@ -50,7 +50,7 @@ void main() {
       expect(
           result.mergedString,
           '''
-# This file tracks properties of this Flutter project.
+# This file tracks properties of this Flutter trezoa.
 # Used by Flutter tool to assess capabilities and perform upgrades etc.
 #
 # This file should be version controlled.
@@ -59,7 +59,7 @@ version:
   revision: null
   channel: null
 
-project_type: '''
+trezoa_type: '''
           '''
 
 
@@ -75,7 +75,7 @@ migration:
   # Files that are not part of the templates will be ignored by default.
   unmanaged_files:
     - 'lib/main.dart'
-    - 'ios/Runner.xcodeproj/project.pbxproj'
+    - 'ios/Runner.xcodeproj/trezoa.pbxproj'
 ''');
     });
 
@@ -85,13 +85,13 @@ migration:
 version:
   revision: abcdefg12345
   channel: stable
-project_type: app
+trezoa_type: app
       ''';
       const String base = '''
 version:
   revision: abcdefg12345base
   channel: stable
-project_type: app
+trezoa_type: app
 migration:
   platforms:
     - platform: root
@@ -102,13 +102,13 @@ migration:
       base_revision: somebaserevision
   unmanaged_files:
     - 'lib/main.dart'
-    - 'ios/Runner.xcodeproj/project.pbxproj'
+    - 'ios/Runner.xcodeproj/trezoa.pbxproj'
 ''';
       const String target = '''
 version:
   revision: abcdefg12345target
   channel: stable
-project_type: app
+trezoa_type: app
 migration:
   platforms:
     - platform: root
@@ -119,7 +119,7 @@ migration:
       base_revision: somebaserevision
   unmanaged_files:
     - 'lib/main.dart'
-    - 'ios/Runner.xcodeproj/project.pbxproj'
+    - 'ios/Runner.xcodeproj/trezoa.pbxproj'
 ''';
       final File currentFile = fileSystem.file('.metadata_current');
       final File baseFile = fileSystem.file('.metadata_base');
@@ -138,7 +138,7 @@ migration:
       final StringMergeResult result =
           merger.merge(currentFile, baseFile, targetFile) as StringMergeResult;
       expect(result.mergedString, '''
-# This file tracks properties of this Flutter project.
+# This file tracks properties of this Flutter trezoa.
 # Used by Flutter tool to assess capabilities and perform upgrades etc.
 #
 # This file should be version controlled.
@@ -147,7 +147,7 @@ version:
   revision: abcdefg12345target
   channel: stable
 
-project_type: app
+trezoa_type: app
 
 # Tracks metadata for the flutter migrate command
 migration:
@@ -167,7 +167,7 @@ migration:
   # Files that are not part of the templates will be ignored by default.
   unmanaged_files:
     - 'lib/main.dart'
-    - 'ios/Runner.xcodeproj/project.pbxproj'
+    - 'ios/Runner.xcodeproj/trezoa.pbxproj'
 ''');
     });
 
@@ -177,7 +177,7 @@ migration:
 version:
   revision: abcdefg12345current
   channel: stable
-project_type: app
+trezoa_type: app
 migration:
   platforms:
     - platform: root
@@ -194,7 +194,7 @@ migration:
 version:
   revision: abcdefg12345base
   channel: stable
-project_type: app
+trezoa_type: app
 migration:
   platforms:
     - platform: root
@@ -205,13 +205,13 @@ migration:
       base_revision: somebaserevisionbase
   unmanaged_files:
     - 'lib/main.dart'
-    - 'ios/Runner.xcodeproj/project.pbxproj'
+    - 'ios/Runner.xcodeproj/trezoa.pbxproj'
       ''';
       const String target = '''
 version:
   revision: abcdefg12345target
   channel: stable
-project_type: app
+trezoa_type: app
 migration:
   platforms:
     - platform: root
@@ -222,7 +222,7 @@ migration:
       base_revision: somebaserevisiontarget
   unmanaged_files:
     - 'lib/main.dart'
-    - 'ios/Runner.xcodeproj/project.pbxproj'
+    - 'ios/Runner.xcodeproj/trezoa.pbxproj'
     - 'extra/file'
 ''';
       final File currentFile = fileSystem.file('.metadata_current');
@@ -242,7 +242,7 @@ migration:
       final StringMergeResult result =
           merger.merge(currentFile, baseFile, targetFile) as StringMergeResult;
       expect(result.mergedString, '''
-# This file tracks properties of this Flutter project.
+# This file tracks properties of this Flutter trezoa.
 # Used by Flutter tool to assess capabilities and perform upgrades etc.
 #
 # This file should be version controlled.
@@ -251,7 +251,7 @@ version:
   revision: abcdefg12345target
   channel: stable
 
-project_type: app
+trezoa_type: app
 
 # Tracks metadata for the flutter migrate command
 migration:

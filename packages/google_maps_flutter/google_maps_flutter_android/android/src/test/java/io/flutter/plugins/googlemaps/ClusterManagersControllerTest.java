@@ -191,7 +191,7 @@ public class ClusterManagersControllerTest {
                     .setBitmapScaling(Messages.PlatformMapBitmapScaling.NONE)
                     .build())
             .build();
-    Messages.PlatformDoublePair anchor =
+    Messages.PlatformDoublePair trezoaanchor =
         new Messages.PlatformDoublePair.Builder().setX(0.0).setY(0.0).build();
     return new Messages.PlatformMarker.Builder()
         .setMarkerId(markerId)
@@ -209,8 +209,8 @@ public class ClusterManagersControllerTest {
                 .setLongitude(location.get(1))
                 .build())
         .setClusterManagerId(clusterManagerId)
-        .setAnchor(anchor)
-        .setInfoWindow(new Messages.PlatformInfoWindow.Builder().setAnchor(anchor).build())
+        .setAnchor(trezoaanchor)
+        .setInfoWindow(new Messages.PlatformInfoWindow.Builder().setAnchor(trezoaanchor).build())
         .build();
   }
 }

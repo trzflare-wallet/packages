@@ -331,7 +331,7 @@ For every platform other than `web`, this version should be identical to `5.4.4`
 
 ## 4.0.9
 
-* Update and migrate iOS example project.
+* Update and migrate iOS example trezoa.
 * Define clang module for iOS.
 
 ## 4.0.8
@@ -489,7 +489,7 @@ For every platform other than `web`, this version should be identical to `5.4.4`
 
 ## 2.0.1
 
-* Simplified and upgraded Android project template to Android SDK 27.
+* Simplified and upgraded Android trezoa template to Android SDK 27.
 * Updated package description.
 
 ## 2.0.0

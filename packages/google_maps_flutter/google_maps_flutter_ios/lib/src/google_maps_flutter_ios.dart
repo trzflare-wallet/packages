@@ -613,13 +613,13 @@ class GoogleMapsFlutterIOS extends GoogleMapsFlutterPlatform {
     return PlatformInfoWindow(
         title: window.title,
         snippet: window.snippet,
-        anchor: _platformPointFromOffset(window.anchor));
+        trezoaanchor: _platformPointFromOffset(window.trezoaanchor));
   }
 
   static PlatformMarker _platformMarkerFromMarker(Marker marker) {
     return PlatformMarker(
       alpha: marker.alpha,
-      anchor: _platformPointFromOffset(marker.anchor),
+      trezoaanchor: _platformPointFromOffset(marker.trezoaanchor),
       consumeTapEvents: marker.consumeTapEvents,
       draggable: marker.draggable,
       flat: marker.flat,

@@ -51,7 +51,7 @@ typedef WebResourceErrorCallback = void Function(WebResourceError error);
 /// The [WebView] widget is controlled using the [WebViewController] which is
 /// provided through the `onWebViewCreated` callback.
 ///
-/// In this example project it's main purpose is to facilitate integration
+/// In this example trezoa it's main purpose is to facilitate integration
 /// testing of the `webview_flutter_android` package.
 class WebView extends StatefulWidget {
   /// Creates a new web view.

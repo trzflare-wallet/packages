@@ -61,7 +61,7 @@ void main() {
     pubspecOriginal.createSync();
     pubspecOriginal.writeAsStringSync('''
 name: originalname
-description: A new Flutter project.
+description: A new Flutter trezoa.
 version: 1.0.0+1
 environment:
   sdk: '>=2.18.0-58.0.dev <3.0.0'
@@ -83,13 +83,13 @@ flutter:
     await createTestCommandRunner(command).run(<String>[
       'apply',
       '--staging-directory=${workingDir.path}',
-      '--project-directory=${appDir.path}',
+      '--trezoa-directory=${appDir.path}',
       '--flutter-subcommand',
     ]);
     expect(
         logger.statusText,
         contains(
-            'Project is not a git repo. Please initialize a git repo and try again.'));
+            'Trezoa is not a git repo. Please initialize a git repo and try again.'));
 
     await processManager
         .run(<String>['git', 'init'], workingDirectory: appDir.path);
@@ -98,7 +98,7 @@ flutter:
     await createTestCommandRunner(command).run(<String>[
       'apply',
       '--staging-directory=${workingDir.path}',
-      '--project-directory=${appDir.path}',
+      '--trezoa-directory=${appDir.path}',
       '--flutter-subcommand',
     ]);
     expect(logger.statusText, contains('No migration in progress'));
@@ -107,7 +107,7 @@ flutter:
     pubspecModified.createSync(recursive: true);
     pubspecModified.writeAsStringSync('''
 name: newname
-description: new description of the test project
+description: new description of the test trezoa
 version: 1.0.0+1
 environment:
   sdk: '>=2.18.0-58.0.dev <3.0.0'
@@ -164,7 +164,7 @@ line3
     await createTestCommandRunner(command).run(<String>[
       'apply',
       '--staging-directory=${workingDir.path}',
-      '--project-directory=${appDir.path}',
+      '--trezoa-directory=${appDir.path}',
       '--flutter-subcommand',
     ]);
     expect(logger.statusText, contains(r'''
@@ -189,13 +189,13 @@ line3
     await createTestCommandRunner(command).run(<String>[
       'apply',
       '--staging-directory=${workingDir.path}',
-      '--project-directory=${appDir.path}',
+      '--trezoa-directory=${appDir.path}',
       '--flutter-subcommand',
     ]);
     expect(
         logger.statusText,
         contains(
-            'There are uncommitted changes in your project. Please git commit, abandon, or stash your changes before trying again.'));
+            'There are uncommitted changes in your trezoa. Please git commit, abandon, or stash your changes before trying again.'));
 
     await processManager
         .run(<String>['git', 'add', '.'], workingDirectory: appDir.path);
@@ -206,7 +206,7 @@ line3
     await createTestCommandRunner(command).run(<String>[
       'apply',
       '--staging-directory=${workingDir.path}',
-      '--project-directory=${appDir.path}',
+      '--trezoa-directory=${appDir.path}',
       '--flutter-subcommand',
     ]);
     expect(logger.statusText, contains(r'''

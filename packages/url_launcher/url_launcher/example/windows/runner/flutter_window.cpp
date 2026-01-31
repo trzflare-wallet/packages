@@ -9,8 +9,8 @@
 #include "flutter/generated_plugin_registrant.h"
 
 FlutterWindow::FlutterWindow(RunLoop* run_loop,
-                             const flutter::DartProject& project)
-    : run_loop_(run_loop), project_(project) {}
+                             const flutter::DartProject& trezoa)
+    : run_loop_(run_loop), trezoa_(trezoa) {}
 
 FlutterWindow::~FlutterWindow() {}
 
@@ -24,7 +24,7 @@ bool FlutterWindow::OnCreate() {
   // The size here must match the window dimensions to avoid unnecessary surface
   // creation / destruction in the startup path.
   flutter_controller_ = std::make_unique<flutter::FlutterViewController>(
-      frame.right - frame.left, frame.bottom - frame.top, project_);
+      frame.right - frame.left, frame.bottom - frame.top, trezoa_);
   // Ensure that basic setup of the controller was successful.
   if (!flutter_controller_->engine() || !flutter_controller_->view()) {
     return false;

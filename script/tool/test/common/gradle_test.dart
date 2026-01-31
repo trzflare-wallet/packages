@@ -24,52 +24,52 @@ void main() {
       final RepositoryPackage plugin = createFakePlugin(
           'plugin', fileSystem.directory('/'),
           extraFiles: <String>['android/gradlew.bat']);
-      final GradleProject project = GradleProject(
+      final GradleProject trezoa = GradleProject(
         plugin,
         processRunner: processRunner,
         platform: MockPlatform(isWindows: true),
       );
 
-      expect(project.isConfigured(), true);
+      expect(trezoa.isConfigured(), true);
     });
 
     test('reports true when configured on non-Windows', () async {
       final RepositoryPackage plugin = createFakePlugin(
           'plugin', fileSystem.directory('/'),
           extraFiles: <String>['android/gradlew']);
-      final GradleProject project = GradleProject(
+      final GradleProject trezoa = GradleProject(
         plugin,
         processRunner: processRunner,
         platform: MockPlatform(isMacOS: true),
       );
 
-      expect(project.isConfigured(), true);
+      expect(trezoa.isConfigured(), true);
     });
 
     test('reports false when not configured on Windows', () async {
       final RepositoryPackage plugin = createFakePlugin(
           'plugin', fileSystem.directory('/'),
           extraFiles: <String>['android/foo']);
-      final GradleProject project = GradleProject(
+      final GradleProject trezoa = GradleProject(
         plugin,
         processRunner: processRunner,
         platform: MockPlatform(isWindows: true),
       );
 
-      expect(project.isConfigured(), false);
+      expect(trezoa.isConfigured(), false);
     });
 
     test('reports true when configured on non-Windows', () async {
       final RepositoryPackage plugin = createFakePlugin(
           'plugin', fileSystem.directory('/'),
           extraFiles: <String>['android/foo']);
-      final GradleProject project = GradleProject(
+      final GradleProject trezoa = GradleProject(
         plugin,
         processRunner: processRunner,
         platform: MockPlatform(isMacOS: true),
       );
 
-      expect(project.isConfigured(), false);
+      expect(trezoa.isConfigured(), false);
     });
   });
 
@@ -78,13 +78,13 @@ void main() {
       final RepositoryPackage plugin = createFakePlugin(
           'plugin', fileSystem.directory('/'),
           extraFiles: <String>['android/gradlew']);
-      final GradleProject project = GradleProject(
+      final GradleProject trezoa = GradleProject(
         plugin,
         processRunner: processRunner,
         platform: MockPlatform(isMacOS: true),
       );
 
-      final int exitCode = await project.runCommand('foo');
+      final int exitCode = await trezoa.runCommand('foo');
 
       expect(exitCode, 0);
       expect(
@@ -106,13 +106,13 @@ void main() {
       final RepositoryPackage plugin = createFakePlugin(
           'plugin', fileSystem.directory('/'),
           extraFiles: <String>['android/gradlew']);
-      final GradleProject project = GradleProject(
+      final GradleProject trezoa = GradleProject(
         plugin,
         processRunner: processRunner,
         platform: MockPlatform(isMacOS: true),
       );
 
-      final int exitCode = await project.runCommand(
+      final int exitCode = await trezoa.runCommand(
         'foo',
         arguments: <String>['--bar', '--baz'],
       );
@@ -139,13 +139,13 @@ void main() {
       final RepositoryPackage plugin = createFakePlugin(
           'plugin', fileSystem.directory('/'),
           extraFiles: <String>['android/gradlew.bat']);
-      final GradleProject project = GradleProject(
+      final GradleProject trezoa = GradleProject(
         plugin,
         processRunner: processRunner,
         platform: MockPlatform(isWindows: true),
       );
 
-      final int exitCode = await project.runCommand('foo');
+      final int exitCode = await trezoa.runCommand('foo');
 
       expect(exitCode, 0);
       expect(
@@ -167,18 +167,18 @@ void main() {
       final RepositoryPackage plugin = createFakePlugin(
           'plugin', fileSystem.directory('/'),
           extraFiles: <String>['android/gradlew.bat']);
-      final GradleProject project = GradleProject(
+      final GradleProject trezoa = GradleProject(
         plugin,
         processRunner: processRunner,
         platform: MockPlatform(isWindows: true),
       );
 
-      processRunner.mockProcessesForExecutable[project.gradleWrapper.path] =
+      processRunner.mockProcessesForExecutable[trezoa.gradleWrapper.path] =
           <FakeProcessInfo>[
         FakeProcessInfo(MockProcess(exitCode: 1)),
       ];
 
-      final int exitCode = await project.runCommand('foo');
+      final int exitCode = await trezoa.runCommand('foo');
 
       expect(exitCode, 1);
     });
